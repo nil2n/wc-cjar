@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <title>cjar — 設定 / API リファレンス</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script
+      src="./dist/cjar.iife.js"
+      data-auto-mount
+      data-lang="ja"
+      data-policy-version="1.0"
+      data-policy-url="#privacy"
+    ></script>
+    <link rel="stylesheet" href="/demo/test-shared.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+    <header class="page-header">
+      <div class="page-header-top">
+        <div>
+          <h1>
+            <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect fill="currentColor" x="13" y="2.5" width="6" height="2.6" rx="1.3" />
+              <rect fill="currentColor" x="8.5" y="5.5" width="15" height="3.2" rx="1.6" />
+              <path
+                stroke="currentColor"
+                d="M10.5 8.7v2c0 .9-.6 1.7-1.4 2.1C7 14 5.5 16.1 5.5 18.8v4.7A4.5 4.5 0 0 0 10 28h12a4.5 4.5 0 0 0 4.5-4.5v-4.7c0-2.7-1.5-4.8-3.6-6-.8-.4-1.4-1.2-1.4-2.1v-2"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                stroke="currentColor"
+                d="M16.8 14.4a3.1 3.1 0 0 0 4.3 4.3 5.2 5.2 0 1 1-4.3-4.3Z"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+              />
+              <circle fill="currentColor" cx="14.2" cy="18.2" r="1.1" />
+              <circle fill="currentColor" cx="17.6" cy="20.6" r="1.1" />
+              <circle fill="currentColor" cx="14.6" cy="21.8" r="1" />
+            </svg>
+            cjar
+          </h1>
+          <button
+            type="button"
+            class="version-badge"
+            data-changelog-open
+            aria-haspopup="dialog"
+            aria-label="バージョン v0.0.1 の改定歴を表示"
+            title="改定歴を表示"
+          >
+            v0.0.1
+          </button>
+          <p class="page-subtitle">
+            <code>&lt;cjar-consent&gt;</code> の Slots・Methods・Events・属性・設定オプション一覧
+          </p>
+        </div>
+        <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
+          <button type="button" data-page-theme="system" aria-pressed="true">自動</button>
+          <button type="button" data-page-theme="light" aria-pressed="false">ライト</button>
+          <button type="button" data-page-theme="dark" aria-pressed="false">ダーク</button>
+        </div>
+      </div>
+      <nav class="mode-nav" aria-label="ページ切り替え">
+        <a href="./">トップ / 導入法</a>
+        <a href="./reference.html" aria-current="page">設定 / API リファレンス</a>
+        <a href="./test-standard.html">標準モードテスト</a>
+        <a href="./test-cookie.html">GCM v2 テスト</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section aria-label="動作・外観オプション">
+        <div data-cjar-options></div>
+      </section>
+      <section aria-labelledby="api-heading">
+        <h2 id="api-heading">API / 属性リファレンス</h2>
+
+        <h3>Slots（文言の上書き）</h3>
+        <p class="page-subtitle" style="margin-bottom: 10px">
+          <code>&lt;cjar-consent&gt;</code> の子要素に名前付き
+          <code>&lt;slot&gt;</code>
+          を渡すと、指定箇所だけ組み込み文言を差し替えられます（省略箇所は既定文言）。
+        </p>
+        <div class="table-wrapper doc-table" tabindex="0">
+          <table style="--label-1: 'Slot 名'; --label-2: '説明'">
+            <caption>
+              &lt;cjar-consent&gt; で利用できる名前付き slot
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Slot 名</th>
+                <th scope="col">説明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>banner-description</code></th>
+                <td>バナー本文の説明文を上書きします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>modal-description</code></th>
+                <td>設定モーダル上部の説明文を上書きします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>policy-label</code></th>
+                <td>
+                  ポリシーリンクのラベルを上書きします（<code>policy-label</code> 属性より優先）。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>category-description-necessary</code></th>
+                <td>「必須」カテゴリの説明文を上書きします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>category-description-preferences</code></th>
+                <td>「機能」カテゴリの説明文を上書きします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>category-description-analytics</code></th>
+                <td>「分析」カテゴリの説明文を上書きします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>category-description-marketing</code></th>
+                <td>「広告」カテゴリの説明文を上書きします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>category-description-&lt;id&gt;</code></th>
+                <td>
+                  <code>categories</code> で独自 ID
+                  を定義した場合に、同じ形式で説明文を上書きできます。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <pre
+          style="margin-top: 12px"
+        ><code>&lt;cjar-consent lang="ja" policy-url="/cookie-policy" policy-target="_self"&gt;
+  &lt;span slot="policy-label"&gt;Cookieポリシー&lt;/span&gt;
+  &lt;p slot="banner-description"&gt;独自のバナー説明文に差し替えられます。&lt;/p&gt;
+  &lt;p slot="category-description-necessary"&gt;ログイン維持やセキュリティ確保に不可欠な Cookie です。&lt;/p&gt;
+  &lt;p slot="category-description-analytics"&gt;GA4 等のアクセス解析に使用します。&lt;/p&gt;
+&lt;/cjar-consent&gt;</code></pre>
+
+        <h3 style="margin-top: 24px">Methods（<code>window.Cjar</code>）</h3>
+        <p class="page-subtitle" style="margin-bottom: 10px">
+          IIFE 読み込み時は <code>window.Cjar</code>、ESM 読み込み時は名前付きエクスポート（<code
+            >import { onChange, openPreferences } from '@nil2n/cjar'</code
+          >）から同じ関数を利用できます。
+        </p>
+        <div class="table-wrapper doc-table" tabindex="0">
+          <table style="--label-1: 'メソッド'; --label-2: '説明'; --label-3: 'シグネチャ'">
+            <caption>
+              プログラムからの操作・状態取得・購読に使う公開 API
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">メソッド</th>
+                <th scope="col">説明</th>
+                <th scope="col">シグネチャ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>init(config)</code></th>
+                <td>
+                  設定を反映して未マウントなら自動挿入します（宣言的配置がある場合は既存要素を再利用）。
+                </td>
+                <td class="type-cell">
+                  <code>(config?: CjarConfig) =&gt; CjarElement | null</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>openPreferences()</code> / <code>closePreferences()</code>
+                </th>
+                <td>詳細設定モーダル（<code>&lt;dialog&gt;</code>）を開閉します。</td>
+                <td class="type-cell"><code>() =&gt; void</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>acceptAll()</code> / <code>rejectAll()</code></th>
+                <td>必須以外の全カテゴリを一括で同意または拒否して保存します。</td>
+                <td class="type-cell"><code>() =&gt; ConsentRecord | null</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>updateConsent(categories)</code></th>
+                <td>指定したカテゴリ単位で同意状態を更新・保存します。</td>
+                <td class="type-cell">
+                  <code
+                    >(categories: Record&lt;string, boolean&gt;) =&gt; ConsentRecord | null</code
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>resetConsent()</code></th>
+                <td>
+                  保存済み同意を破棄し、バナーを再表示して <code>cjar:reset</code> を発火します。
+                </td>
+                <td class="type-cell"><code>() =&gt; void</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>getConsent()</code> / <code>hasConsent(id)</code></th>
+                <td>現在の保存済み同意レコードや特定カテゴリの同意有無を取得します。</td>
+                <td class="type-cell"><code>ConsentRecord | null</code> / <code>boolean</code></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>onChange(fn, opts?)</code> / <code>onCategory(id, fn, opts?)</code>
+                </th>
+                <td>
+                  同意変更を購読します。<code>immediate: true</code>
+                  で登録時に現在値も即時通知します。
+                </td>
+                <td class="type-cell">
+                  <code>(..., opts?: { immediate?: boolean }) =&gt; () =&gt; void</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>setTheme</code> / <code>setSkin</code> / <code>setPalette</code> /
+                  <code>setPosition</code> / <code>setLang</code>
+                </th>
+                <td>
+                  テーマ・スキン・パレット・表示位置・言語を動的に切り替え、対応イベントを発火します。
+                </td>
+                <td class="type-cell"><code>(value) =&gt; void</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <pre style="margin-top: 12px"><code>const unsubAll = window.Cjar.onChange((detail) =&gt; {
+  console.log(detail.source, detail.categories, detail.changedCategories);
+}, { immediate: true });
+
+const unsubAnalytics = window.Cjar.onCategory('analytics', (granted) =&gt; {
+  console.log('analytics:', granted);
+}, { immediate: true });</code></pre>
+
+        <h3 style="margin-top: 24px">Events（<code>cjar:*</code>）</h3>
+        <p class="page-subtitle" style="margin-bottom: 10px">
+          すべてのイベントは
+          <code>bubbles: true, composed: true</code>
+          で発火するため、<code>&lt;cjar-consent&gt;</code>・<code>document</code>・<code
+            >window</code
+          >
+          のいずれでも受信できます。
+        </p>
+        <div class="table-wrapper doc-table" tabindex="0">
+          <table style="--label-1: 'イベント名'; --label-2: '説明'; --label-3: 'event.detail'">
+            <caption>
+              &lt;cjar-consent&gt; が発火するカスタムイベント
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">イベント名</th>
+                <th scope="col">説明</th>
+                <th scope="col">event.detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>cjar:ready</code></th>
+                <td>コンポーネント初期化完了時に発火します。</td>
+                <td class="type-cell"><code>{ record, categories, gcm }</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:change</code></th>
+                <td>同意を保存・更新したときに発火します。</td>
+                <td class="type-cell">
+                  <code>{ source, categories, changedCategories, gcm }</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:reset</code></th>
+                <td><code>resetConsent()</code> 等で同意をリセットしたときに発火します。</td>
+                <td class="type-cell"><code>{ previous, categories, gcm }</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:open</code></th>
+                <td>詳細設定モーダルを開いたときに発火します。</td>
+                <td class="type-cell"><code>null</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:close</code></th>
+                <td>詳細設定モーダルを閉じたときに発火します。</td>
+                <td class="type-cell">
+                  <code>{ reason: 'accept' | 'reject' | 'save' | 'dismiss' }</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:theme-change</code></th>
+                <td>テーマを切り替えたときに発火します。</td>
+                <td class="type-cell"><code>{ theme: 'auto' | 'light' | 'dark' }</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:skin-change</code></th>
+                <td>スキンを切り替えたときに発火します。</td>
+                <td class="type-cell"><code>{ skin: 'minimal' | 'soft' | 'glass' }</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:palette-change</code></th>
+                <td>パレットを切り替えたときに発火します。</td>
+                <td class="type-cell"><code>{ palette: 'navy' | 'green' | 'neutral' }</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:position-change</code></th>
+                <td>バナー表示位置を切り替えたときに発火します。</td>
+                <td class="type-cell">
+                  <code>{ position: 'bottom' | 'bottom-left' | 'bottom-right' }</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cjar:lang-change</code></th>
+                <td>表示言語を切り替えたときに発火します。</td>
+                <td class="type-cell"><code>{ lang: 'ja' | 'en' }</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <pre style="margin-top: 12px"><code>document.addEventListener('cjar:change', (event) =&gt; {
+  console.log(event.detail.source, event.detail.categories);
+});
+
+document.addEventListener('cjar:reset', () =&gt; {
+  console.log('consent reset');
+});</code></pre>
+
+        <h3 style="margin-top: 24px">
+          Attributes（<code>data-*</code> / <code>&lt;cjar-consent&gt;</code> 属性）
+        </h3>
+        <p class="page-subtitle" style="margin-bottom: 10px">
+          <code>&lt;script&gt;</code> タグの <code>data-*</code> 属性で全体設定を行えます。<code
+            >&lt;cjar-consent&gt;</code
+          >
+          タグ本体へ直接指定する場合は <code>data-</code> を外した名前（例: <code>lang</code>,
+          <code>theme</code>, <code>policy-url</code>）を使用します。
+        </p>
+        <div class="table-wrapper doc-table" tabindex="0">
+          <table
+            style="
+              --label-1: '属性名';
+              --label-2: '説明';
+              --label-3: '型 / 値';
+              --label-4: '既定値';
+            "
+          >
+            <caption>
+              スクリプト導入・遅延実行・UI 操作で使用できる属性一覧
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">属性名</th>
+                <th scope="col">説明</th>
+                <th scope="col">型 / 値</th>
+                <th scope="col">既定値</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>data-auto-mount</code></th>
+                <td>読み込み時に <code>&lt;cjar-consent&gt;</code> を自動マウントします。</td>
+                <td class="type-cell"><code>boolean</code></td>
+                <td><code>false</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-mount-target</code></th>
+                <td>自動マウント時の挿入先コンテナ要素を指定します。</td>
+                <td class="type-cell"><code>string</code>（CSS セレクタ）</td>
+                <td>スキップリンク直後 / <code>&lt;body&gt;</code> 先頭</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-lang</code></th>
+                <td>表示言語を指定します。</td>
+                <td class="type-cell"><code>'ja' | 'en'</code></td>
+                <td><code>'ja'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-policy-version</code></th>
+                <td>ポリシー版数（変更すると既存ユーザーへ再同意を要求）。</td>
+                <td class="type-cell"><code>string</code></td>
+                <td><code>'1.0'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-policy-url</code></th>
+                <td>プライバシーポリシーのリンク先 URL。</td>
+                <td class="type-cell"><code>http: | https: | /</code></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-policy-label</code></th>
+                <td>ポリシーリンクの表示ラベル（<code>slot="policy-label"</code> で上書き可）。</td>
+                <td class="type-cell"><code>string</code></td>
+                <td><code>'プライバシーポリシー'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-policy-target</code></th>
+                <td>ポリシーリンクの開き方（既定は別タブ＋アイコン／読み上げ通知）。</td>
+                <td class="type-cell"><code>'_blank' | '_self'</code></td>
+                <td><code>'_blank'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-storage</code></th>
+                <td>同意状態の保存先。</td>
+                <td class="type-cell"><code>'cookie' | 'localStorage'</code></td>
+                <td><code>'cookie'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-cookie-name</code></th>
+                <td>保存キー／Cookie 名。</td>
+                <td class="type-cell"><code>string</code></td>
+                <td><code>'cjar_consent'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-cookie-domain</code></th>
+                <td>Cookie の <code>Domain</code> 属性（<code>__Host-</code> 時は無効）。</td>
+                <td class="type-cell"><code>string</code></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-cookie-days</code></th>
+                <td>Cookie の有効日数。</td>
+                <td class="type-cell"><code>number</code>（正の整数）</td>
+                <td><code>180</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-host-prefix</code></th>
+                <td>HTTPS 環境で <code>__Host-</code> 接頭辞を付与します。</td>
+                <td class="type-cell"><code>'true' | 'false'</code></td>
+                <td><code>'false'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-observe-mutations</code></th>
+                <td>動的追加タグの <code>MutationObserver</code> 監視を有効化します。</td>
+                <td class="type-cell"><code>'true' | 'false'</code></td>
+                <td><code>'false'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-position</code></th>
+                <td>バナーの表示位置。</td>
+                <td class="type-cell"><code>'bottom' | 'bottom-left' | 'bottom-right'</code></td>
+                <td><code>'bottom'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-theme</code></th>
+                <td>明暗テーマ（OS 連動／固定）。</td>
+                <td class="type-cell">
+                  <code>'auto' | 'light' | 'dark' | 'light-only' | 'dark-only'</code>
+                </td>
+                <td><code>'auto'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-skin</code></th>
+                <td>造形スキン（標準フルワイド／ソフトカード）。</td>
+                <td class="type-cell"><code>'minimal' | 'soft' | 'glass'</code></td>
+                <td><code>'minimal'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-palette</code></th>
+                <td>配色パレット。</td>
+                <td class="type-cell"><code>'navy' | 'green' | 'neutral'</code></td>
+                <td><code>'navy'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-gcm</code></th>
+                <td>Google Consent Mode v2 を有効化（同期 <code>consent default</code> 送信）。</td>
+                <td class="type-cell"><code>'true' | 'false'</code></td>
+                <td><code>'false'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-wait-for-update</code></th>
+                <td>GCM v2 の <code>wait_for_update</code> 待機時間（ms）。</td>
+                <td class="type-cell"><code>number</code></td>
+                <td><code>500</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-gcm-region</code></th>
+                <td>GCM v2 の <code>region</code> 指定（例: <code>JP,EU</code>）。</td>
+                <td class="type-cell"><code>string</code>（カンマ区切り）</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-ads-data-redaction</code></th>
+                <td>GCM v2 の <code>ads_data_redaction</code> を有効化します。</td>
+                <td class="type-cell"><code>'true' | 'false'</code></td>
+                <td><code>'false'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-url-passthrough</code></th>
+                <td>GCM v2 の <code>url_passthrough</code> を有効化します。</td>
+                <td class="type-cell"><code>'true' | 'false'</code></td>
+                <td><code>'false'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-cookie-category</code></th>
+                <td>
+                  遅延 <code>&lt;script&gt;</code> /
+                  <code>&lt;iframe&gt;</code> の実行に必要な同意カテゴリ。
+                </td>
+                <td class="type-cell"><code>string</code>（例: <code>analytics</code>）</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-cookie-type</code></th>
+                <td>遅延 <code>&lt;script&gt;</code> 有効化時の <code>type</code>。</td>
+                <td class="type-cell"><code>'text/javascript' | 'module'</code></td>
+                <td><code>'text/javascript'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-cookie-src</code></th>
+                <td>同意後に <code>&lt;iframe&gt;</code> の <code>src</code> へ適用する URL。</td>
+                <td class="type-cell"><code>http: | https: | /</code></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-cjar-open</code></th>
+                <td>任意のボタン・リンククリックで設定モーダルを開きます。</td>
+                <td class="type-cell"><code>boolean</code>（属性有無）</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-cjar-reset</code></th>
+                <td>任意のボタン・リンククリックで同意をリセットしてバナーを再表示します。</td>
+                <td class="type-cell"><code>boolean</code>（属性有無）</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details style="margin-top: 20px">
+          <summary>CSS 変数（<code>--cjar-*</code>）一覧</summary>
+          <div class="details-body">
+            <p class="page-subtitle" style="margin-bottom: 8px">
+              <code>cjar-consent</code> セレクタに対して CSS カスタムプロパティを指定すると、Shadow
+              DOM 内の配色・角丸・フォント・重なり順を上書きできます（<code>light-dark()</code>
+              対応）。
+            </p>
+            <pre><code>cjar-consent {
+  --cjar-bg: light-dark(#ffffff, #141416);
+  --cjar-surface: light-dark(#f5f5f7, #1e1e22);
+  --cjar-fg: light-dark(#18181b, #f4f4f5);
+  --cjar-muted: light-dark(#52525b, #a1a1aa);
+  --cjar-border: light-dark(#d4d4d8, #3f3f46);
+  --cjar-control-border: light-dark(#85858d, #71717a);
+  --cjar-accent: light-dark(#1b3a63, #769fd1);
+  --cjar-accent-fg: light-dark(#ffffff, #0b1422);
+  --cjar-link: light-dark(#1b3a63, #769fd1);
+  --cjar-focus: light-dark(#1b3a63, #769fd1);
+  --cjar-backdrop: rgba(0, 0, 0, 0.48);
+  --cjar-radius: 4px;
+  --cjar-font-family: inherit;
+  --cjar-z-index: 2147483000;
+}</code></pre>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="controls">
+        <a href="./">トップ / 導入法へ戻る</a>
+      </div>
+      <span>@nil2n/cjar</span>
+    </footer>
+
+    <script type="module" src="/demo/page-theme.js"></script>
+  </body>
+</html>

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <title>cjar — 簡易サンプル &amp; 導入方法</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/demo/test-shared.css" />
+    <style>
+      .guide-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .guide-card {
+        padding: 16px 0;
+        border: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .guide-card:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .guide-card h3 {
+        margin: 0 0 6px;
+        font-size: 0.9375rem;
+      }
+
+      .guide-card p {
+        margin: 0 0 10px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .guide-card pre + pre,
+      .guide-card p + pre {
+        margin-top: 8px;
+      }
+
+      .guide-dl {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.875rem;
+      }
+
+      .guide-dl-item {
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .guide-dl-item:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .guide-dl dt {
+        font-weight: 600;
+        color: var(--fg);
+        margin-bottom: 2px;
+      }
+
+      .guide-dl dd {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .test-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0 24px;
+      }
+
+      .test-link-card {
+        display: block;
+        padding: 12px 0;
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        background: transparent;
+        color: var(--fg);
+        text-decoration: none;
+      }
+
+      .test-link-card:hover .test-link-title {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .test-link-title {
+        display: block;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
+
+      .test-link-desc {
+        display: block;
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+    </style>
+    <script type="module" src="/demo/event-toast.js"></script>
+    <script type="module" src="/src/index.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+    <cjar-consent lang="ja" policy-version="1.0" policy-url="#privacy"></cjar-consent>
+    <header class="page-header">
+      <div class="page-header-top">
+        <div>
+          <h1>
+            <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect fill="currentColor" x="13" y="2.5" width="6" height="2.6" rx="1.3" />
+              <rect fill="currentColor" x="8.5" y="5.5" width="15" height="3.2" rx="1.6" />
+              <path
+                stroke="currentColor"
+                d="M10.5 8.7v2c0 .9-.6 1.7-1.4 2.1C7 14 5.5 16.1 5.5 18.8v4.7A4.5 4.5 0 0 0 10 28h12a4.5 4.5 0 0 0 4.5-4.5v-4.7c0-2.7-1.5-4.8-3.6-6-.8-.4-1.4-1.2-1.4-2.1v-2"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                stroke="currentColor"
+                d="M16.8 14.4a3.1 3.1 0 0 0 4.3 4.3 5.2 5.2 0 1 1-4.3-4.3Z"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+              />
+              <circle fill="currentColor" cx="14.2" cy="18.2" r="1.1" />
+              <circle fill="currentColor" cx="17.6" cy="20.6" r="1.1" />
+              <circle fill="currentColor" cx="14.6" cy="21.8" r="1" />
+            </svg>
+            cjar
+          </h1>
+          <button
+            type="button"
+            class="version-badge"
+            data-changelog-open
+            aria-haspopup="dialog"
+            aria-label="バージョン v0.0.1 の改定歴を表示"
+            title="改定歴を表示"
+          >
+            v0.0.1
+          </button>
+          <p class="page-subtitle">
+            ゼロ依存の独立 Web
+            Component（<code>&lt;cjar-consent&gt;</code>）によるフロントエンド完結型 Cookie 同意管理
+          </p>
+        </div>
+        <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
+          <button type="button" data-page-theme="system" aria-pressed="true">自動</button>
+          <button type="button" data-page-theme="light" aria-pressed="false">ライト</button>
+          <button type="button" data-page-theme="dark" aria-pressed="false">ダーク</button>
+        </div>
+      </div>
+      <nav class="mode-nav" aria-label="ページ切り替え">
+        <a href="./" aria-current="page">トップ / 導入法</a>
+        <a href="./reference.html">設定 / API リファレンス</a>
+        <a href="./test-standard.html">標準モードテスト</a>
+        <a href="./test-cookie.html">GCM v2 テスト</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section aria-labelledby="sample-heading">
+        <h2 id="sample-heading">簡易サンプル（ライブ動作）</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <p class="summary-label">同意状態</p>
+            <p class="summary-value" id="sample-consent">確認中...</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">カテゴリ許可</p>
+            <div class="cat-pills" id="sample-categories"></div>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">最新イベント</p>
+            <p class="summary-value" id="sample-event">待機中</p>
+          </div>
+        </div>
+        <div class="action-toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="primary" data-cjar-open>設定モーダルを開く</button>
+            <button type="button" data-cjar-reset>同意をリセット</button>
+          </div>
+          <div class="toolbar-group">
+            <div class="toolbar-item">
+              <span class="toolbar-label" id="component-lang-label">言語</span>
+              <div class="segmented-switch" role="group" aria-labelledby="component-lang-label">
+                <button type="button" class="primary" data-lang-choice="ja" aria-pressed="true">
+                  JA
+                </button>
+                <button type="button" data-lang-choice="en" aria-pressed="false">EN</button>
+              </div>
+            </div>
+            <div class="toolbar-item">
+              <span class="toolbar-label" id="component-theme-label">バナー配色</span>
+              <div class="segmented-switch" role="group" aria-labelledby="component-theme-label">
+                <button type="button" class="primary" data-theme-choice="auto" aria-pressed="true">
+                  自動
+                </button>
+                <button type="button" data-theme-choice="light-only" aria-pressed="false">
+                  ライト固定
+                </button>
+                <button type="button" data-theme-choice="dark-only" aria-pressed="false">
+                  ダーク固定
+                </button>
+              </div>
+            </div>
+            <div class="toolbar-item">
+              <span class="toolbar-label" id="component-skin-label">スキン</span>
+              <div class="segmented-switch" role="group" aria-labelledby="component-skin-label">
+                <button
+                  type="button"
+                  class="primary"
+                  data-skin-choice="minimal"
+                  aria-pressed="true"
+                >
+                  標準
+                </button>
+                <button type="button" data-skin-choice="soft" aria-pressed="false">ソフト</button>
+                <button type="button" data-skin-choice="glass" aria-pressed="false">ガラス</button>
+              </div>
+            </div>
+            <div class="toolbar-item">
+              <span class="toolbar-label" id="component-palette-label">パレット</span>
+              <div class="segmented-switch" role="group" aria-labelledby="component-palette-label">
+                <button
+                  type="button"
+                  class="primary"
+                  data-palette-choice="navy"
+                  aria-pressed="true"
+                >
+                  ネイビー
+                </button>
+                <button type="button" data-palette-choice="green" aria-pressed="false">
+                  グリーン
+                </button>
+                <button type="button" data-palette-choice="neutral" aria-pressed="false">
+                  ニュートラル
+                </button>
+              </div>
+            </div>
+            <div class="toolbar-item">
+              <span class="toolbar-label" id="component-position-label">配置</span>
+              <div class="segmented-switch" role="group" aria-labelledby="component-position-label">
+                <button
+                  type="button"
+                  class="primary"
+                  data-position-choice="bottom"
+                  aria-pressed="true"
+                >
+                  下部
+                </button>
+                <button type="button" data-position-choice="bottom-left" aria-pressed="false">
+                  左下
+                </button>
+                <button type="button" data-position-choice="bottom-right" aria-pressed="false">
+                  右下
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details style="margin-top: 12px">
+          <summary>外部イベント検証ログ（履歴）</summary>
+          <div class="details-body">
+            <div class="controls">
+              <button type="button" data-event-log-clear>ログをクリア</button>
+            </div>
+            <pre id="event-log">イベント待機中...</pre>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="guide-heading">
+        <h2 id="guide-heading">導入方法（3 ステップ）</h2>
+        <div class="guide-steps">
+          <article class="guide-card">
+            <h3>1. &lt;head&gt; に &lt;script&gt; タグを 1 つ追加</h3>
+            <p>
+              単一ファイル（<code>dist/cjar.iife.js</code>）を読み込むだけで自動マウントされます。Google
+              Consent Mode v2 を使う場合は <code>data-gcm="true"</code> を追加してください。
+            </p>
+            <pre><code>&lt;!-- 標準モード（GCM v2 なし） --&gt;
+&lt;script
+  src="/dist/cjar.iife.js"
+  data-auto-mount
+  data-lang="ja"
+  data-policy-version="1.0"
+  data-policy-url="/privacy"
+&gt;&lt;/script&gt;</code></pre>
+            <pre><code>&lt;!-- Google Consent Mode v2 有効（GTM / gtag.js より前に配置） --&gt;
+&lt;script
+  src="/dist/cjar.iife.js"
+  data-auto-mount
+  data-gcm="true"
+  data-lang="ja"
+  data-policy-version="1.0"
+  data-policy-url="/privacy"
+&gt;&lt;/script&gt;</code></pre>
+          </article>
+
+          <article class="guide-card">
+            <h3>2. 同意後に実行するタグを type="text/plain" にする</h3>
+            <p>
+              外部スクリプトや埋め込み iframe
+              は、対応するカテゴリが許可されるまで実行・読み込みされません。
+            </p>
+            <pre><code>&lt;script type="text/plain" data-cookie-category="analytics" async src="https://example.com/analytics.js"&gt;&lt;/script&gt;
+
+&lt;iframe
+  title="Embedded media"
+  data-cookie-category="marketing"
+  data-cookie-src="https://example.com/embed"
+&gt;&lt;/iframe&gt;</code></pre>
+          </article>
+
+          <article class="guide-card">
+            <h3>3. Footer 等に再設定・リセットボタンを置く（JS 不要）</h3>
+            <p>
+              任意のボタンやリンクに属性を付けるだけで、設定モーダルの再表示や同意のリセットが行えます。
+            </p>
+            <pre><code>&lt;button type="button" data-cjar-open&gt;Cookie設定を変更&lt;/button&gt;
+&lt;button type="button" data-cjar-reset&gt;同意をリセット&lt;/button&gt;</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="legal-heading">
+        <h2 id="legal-heading">プライバシーポリシー・法務対応とのセット運用</h2>
+        <p class="page-subtitle" style="margin-bottom: 12px">
+          Cookie
+          バナーの設置単体では各国の法令要件を満たせないため、対象地域に応じたプライバシーポリシー／Cookie
+          ポリシーの整備とセットで運用してください。
+        </p>
+        <div class="guide-steps">
+          <article class="guide-card">
+            <h3>1. プライバシーポリシーとセットで整備すべき事項</h3>
+            <ul style="margin: 0; padding-left: 20px; font-size: 0.875rem">
+              <li>
+                同意前でも閲覧できるプライバシーポリシーまたは外部送信一覧ページを用意し、バナーから遷移できるようにする。
+              </li>
+              <li>
+                利用する外部タグや利用目的を改定した際はポリシーの版数を更新し、既存ユーザーへ再同意を促す。
+              </li>
+              <li>
+                Footer などの常設領域に Cookie
+                設定リンクを配置し、いつでも同意を撤回・変更できる導線を維持する。
+              </li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h3>2. 主な法域ごとの確認ポイント（対応の違い）</h3>
+            <dl class="guide-dl">
+              <div class="guide-dl-item">
+                <dt>日本（電気通信事業法 外部送信規律・個人情報保護法）</dt>
+                <dd>
+                  外部送信する情報の内容・送信先事業者名・利用目的・オプトアウト方法をポリシーまたは公表ページへ明記。個人関連情報の第三者提供に該当する場合は事前同意を取得。
+                </dd>
+              </div>
+              <div class="guide-dl-item">
+                <dt>EU / 英国（GDPR・ePrivacy 指令）</dt>
+                <dd>
+                  必須以外は事前オプトイン（「すべて拒否」と「すべて同意」の同等操作性）、いつでも撤回できる導線、Google
+                  広告 / GA4 利用時は Google Consent Mode v2 を併用。
+                </dd>
+              </div>
+              <div class="guide-dl-item">
+                <dt>米国（CCPA / CPRA 等）</dt>
+                <dd>州法に応じたオプトアウト導線やプライバシー設定リンクの要否を確認。</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="guide-card">
+            <h3>3. フロントエンド単体の技術的制約（運用での補完）</h3>
+            <ul style="margin: 0; padding-left: 20px; font-size: 0.875rem">
+              <li>
+                <code>HttpOnly</code> Cookie やサードパーティドメインの Cookie はブラウザの仕様上 JS
+                から削除できないため、発行元設定とポリシー記載で補完する。
+              </li>
+              <li>
+                同意日時・規約版の監査ログをサーバー側へ保管する要件がある場合は、同意変更イベントからサーバー側のエンドポイントへ送信して記録する。
+              </li>
+            </ul>
+            <p style="margin: 10px 0 0; font-size: 0.8125rem">
+              ※
+              本チェックリストは技術的な導入ガイドであり法的助言ではありません。最終的な文言・同意要否は対象地域や法務担当者へご確認ください。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="tests-heading">
+        <h2 id="tests-heading">リファレンス &amp; 機能別テストページ</h2>
+        <div class="test-links">
+          <a class="test-link-card" href="./reference.html">
+            <span class="test-link-title">設定 / API リファレンス</span>
+            <span class="test-link-desc">
+              Slots・Methods・Events・HTML 属性・詳細設定オプションの一覧を確認します。
+            </span>
+          </a>
+          <a class="test-link-card" href="./test-standard.html">
+            <span class="test-link-title">標準モードテスト（GCM v2 なし）</span>
+            <span class="test-link-desc">
+              Cookie 自動削除・遅延スクリプト / iframe 制御・dataLayer 非生成を確認します。
+            </span>
+          </a>
+          <a class="test-link-card" href="./test-cookie.html">
+            <span class="test-link-title">GCM v2 モードテスト</span>
+            <span class="test-link-desc">
+              window.dataLayer への consent default / update 送信と 7 シグナル更新を確認します。
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="controls">
+        <button type="button" data-cjar-open>Cookie設定を変更</button>
+        <button type="button" data-cjar-reset>同意をリセット</button>
+      </div>
+      <span>@nil2n/cjar</span>
+    </footer>
+
+    <script type="module" src="/demo/page-theme.js"></script>
+    <script type="module">
+      const LABELS = [
+        ['necessary', '必須'],
+        ['preferences', '機能'],
+        ['analytics', '分析'],
+        ['marketing', '広告'],
+      ];
+
+      function refreshSample() {
+        const gate = document.querySelector('cjar-consent');
+        const consent = gate?.getConsent() ?? null;
+        const statusEl = document.getElementById('sample-consent');
+        if (statusEl) {
+          statusEl.textContent = consent ? '同意設定済み' : '未回答（バナー表示中）';
+        }
+        const catEl = document.getElementById('sample-categories');
+        if (catEl) {
+          catEl.replaceChildren();
+          for (const [id, label] of LABELS) {
+            const on = id === 'necessary' ? true : Boolean(consent?.categories?.[id]);
+            const span = document.createElement('span');
+            span.className = 'cat-item';
+            span.dataset.state = on ? 'on' : 'off';
+            span.textContent = `${label}: ${on ? 'ON' : 'OFF'}`;
+            catEl.append(span);
+          }
+        }
+      }
+
+      const eventEl = document.getElementById('sample-event');
+      const setLastEvent = (name) => {
+        if (eventEl) {
+          eventEl.textContent = name;
+        }
+      };
+
+      document.addEventListener('cjar:ready', () => {
+        setLastEvent('cjar:ready');
+        refreshSample();
+      });
+      document.addEventListener('cjar:change', (event) => {
+        setLastEvent(`cjar:change (${event.detail?.source ?? ''})`);
+        refreshSample();
+      });
+      document.addEventListener('cjar:reset', () => {
+        setLastEvent('cjar:reset');
+        refreshSample();
+      });
+      document.addEventListener('cjar:open', () => {
+        setLastEvent('cjar:open');
+      });
+      document.addEventListener('cjar:close', (event) => {
+        setLastEvent(`cjar:close (${event.detail?.reason ?? ''})`);
+      });
+      document.addEventListener('cjar:theme-change', (event) => {
+        setLastEvent(`cjar:theme-change (${event.detail?.theme ?? ''})`);
+      });
+      document.addEventListener('cjar:skin-change', (event) => {
+        setLastEvent(`cjar:skin-change (${event.detail?.skin ?? ''})`);
+      });
+      document.addEventListener('cjar:palette-change', (event) => {
+        setLastEvent(`cjar:palette-change (${event.detail?.palette ?? ''})`);
+      });
+      document.addEventListener('cjar:position-change', (event) => {
+        setLastEvent(`cjar:position-change (${event.detail?.position ?? ''})`);
+      });
+      document.addEventListener('cjar:lang-change', (event) => {
+        setLastEvent(`cjar:lang-change (${event.detail?.lang ?? ''})`);
+      });
+      if (document.querySelector('cjar-consent') && eventEl?.textContent === '待機中') {
+        setLastEvent('cjar:ready');
+      }
+      refreshSample();
+    </script>
+  </body>
+</html>

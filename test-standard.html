@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <title>cjar — 標準モードテスト（GCM v2 なし）</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script
+      src="./dist/cjar.iife.js"
+      data-auto-mount
+      data-observe-mutations="true"
+      data-lang="ja"
+      data-policy-version="1.0"
+      data-policy-url="#privacy"
+    ></script>
+    <link rel="stylesheet" href="/demo/test-shared.css" />
+  </head>
+  <body data-test-mode="standard">
+    <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+    <header class="page-header">
+      <div class="page-header-top">
+        <div>
+          <h1>
+            <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect fill="currentColor" x="13" y="2.5" width="6" height="2.6" rx="1.3" />
+              <rect fill="currentColor" x="8.5" y="5.5" width="15" height="3.2" rx="1.6" />
+              <path
+                stroke="currentColor"
+                d="M10.5 8.7v2c0 .9-.6 1.7-1.4 2.1C7 14 5.5 16.1 5.5 18.8v4.7A4.5 4.5 0 0 0 10 28h12a4.5 4.5 0 0 0 4.5-4.5v-4.7c0-2.7-1.5-4.8-3.6-6-.8-.4-1.4-1.2-1.4-2.1v-2"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                stroke="currentColor"
+                d="M16.8 14.4a3.1 3.1 0 0 0 4.3 4.3 5.2 5.2 0 1 1-4.3-4.3Z"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+              />
+              <circle fill="currentColor" cx="14.2" cy="18.2" r="1.1" />
+              <circle fill="currentColor" cx="17.6" cy="20.6" r="1.1" />
+              <circle fill="currentColor" cx="14.6" cy="21.8" r="1" />
+            </svg>
+            cjar — 標準モードテスト
+          </h1>
+          <button
+            type="button"
+            class="version-badge"
+            data-changelog-open
+            aria-haspopup="dialog"
+            aria-label="バージョン v0.0.1 の改定歴を表示"
+            title="改定歴を表示"
+          >
+            v0.0.1
+          </button>
+          <p class="page-subtitle">
+            Google Consent Mode v2 を使わない構成（<code>data-gcm</code> 指定なし・<code
+              >dataLayer</code
+            >
+            未生成）
+          </p>
+        </div>
+        <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
+          <button type="button" data-page-theme="system" aria-pressed="true">自動</button>
+          <button type="button" data-page-theme="light" aria-pressed="false">ライト</button>
+          <button type="button" data-page-theme="dark" aria-pressed="false">ダーク</button>
+        </div>
+      </div>
+      <nav class="mode-nav" aria-label="ページ切り替え">
+        <a href="./">トップ / 導入法</a>
+        <a href="./reference.html">設定 / API リファレンス</a>
+        <a href="./test-standard.html" aria-current="page">標準モードテスト</a>
+        <a href="./test-cookie.html">GCM v2 テスト</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading">現在のステータス</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <p class="summary-label">同意状態</p>
+            <p class="summary-value" id="summary-consent">確認中...</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">保存 Cookie 数</p>
+            <p class="summary-value" id="summary-cookie-count">0 件</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Google Consent Mode</p>
+            <p class="summary-value" id="summary-gcm">無効（dataLayer 未生成）</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">カテゴリ許可</p>
+            <div class="cat-pills" id="summary-categories"></div>
+          </div>
+        </div>
+
+        <div class="action-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">操作</span>
+            <button type="button" class="primary" id="btn-open-modal">設定モーダルを開く</button>
+            <button type="button" id="btn-seed-cookies">テスト用 Cookie を事前作成</button>
+            <button type="button" id="btn-reset-all">同意とテスト Cookie をリセット</button>
+          </div>
+          <div class="toolbar-group" data-cjar-options-group></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="guide-heading">
+        <h2 id="guide-heading">確認手順</h2>
+        <ol class="steps">
+          <li>
+            下部バナーの「すべて同意」または「設定」から許可すると、下の遅延スクリプトと iframe
+            が自動で有効化されます。
+          </li>
+          <li>
+            「テスト用 Cookie を事前作成」を押してから「分析」等を OFF にして保存すると、該当
+            Cookie（<code>_ga</code> 等）が自動削除されます。
+          </li>
+          <li>
+            「Google Consent Mode」が「無効（dataLayer 未生成）」のままであることを確認できます。
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="gate-heading">
+        <h2 id="gate-heading">遅延実行リソースの状態</h2>
+        <ul class="gate-list">
+          <li class="gate-row">
+            <span>分析スクリプト（<code>data-cookie-category="analytics"</code>）</span>
+            <span class="status-badge" id="status-analytics-script" data-state="blocked"
+              >ブロック中</span
+            >
+          </li>
+          <li class="gate-row">
+            <span>広告スクリプト（<code>data-cookie-category="marketing"</code>）</span>
+            <span class="status-badge" id="status-marketing-script" data-state="blocked"
+              >ブロック中</span
+            >
+          </li>
+          <li class="gate-row">
+            <span>広告埋め込み iframe（<code>data-cookie-category="marketing"</code>）</span>
+            <span class="status-badge" id="status-marketing-iframe" data-state="blocked"
+              >ブロック中</span
+            >
+          </li>
+        </ul>
+
+        <div class="iframe-frame-box">
+          <div class="iframe-placeholder" id="iframe-placeholder">
+            マーケティング同意が有効になるまで埋め込み iframe は読み込まれません。
+          </div>
+          <iframe
+            title="マーケティング埋め込みデモ"
+            data-cookie-category="marketing"
+            data-cookie-src="./demo/embed-demo.html"
+          ></iframe>
+        </div>
+      </section>
+
+      <section aria-labelledby="table-heading">
+        <h2 id="table-heading">現在の document.cookie 一覧</h2>
+        <div
+          tabindex="0"
+          role="region"
+          aria-labelledby="cookie-table-caption"
+          class="table-wrapper"
+        >
+          <table>
+            <caption id="cookie-table-caption">
+              ブラウザに保存されている 1st-party Cookie
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Cookie 名</th>
+                <th scope="col">カテゴリ</th>
+                <th scope="col">値</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody id="cookie-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="advanced-heading">
+        <h2 id="advanced-heading">詳細操作・デバッグ</h2>
+        <details>
+          <summary>詳細操作（個別 Cookie 書き込み・動的スクリプト・API）</summary>
+          <div class="details-body">
+            <div class="controls">
+              <button type="button" id="btn-write-analytics">分析 Cookie を書き込む</button>
+              <button type="button" id="btn-write-marketing">広告 Cookie を書き込む</button>
+              <button type="button" id="btn-write-other">その他 Cookie を書き込む</button>
+              <button type="button" id="btn-add-dynamic-script">動的スクリプトを追加</button>
+              <button type="button" id="btn-refresh-cookies">Cookie 一覧を更新</button>
+            </div>
+            <div class="controls">
+              <button type="button" id="btn-api-accept">API: すべて同意</button>
+              <button type="button" id="btn-api-reject">API: すべて拒否</button>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>実行ログ・dataLayer 非生成確認・Consent JSON</summary>
+          <div class="details-body">
+            <pre id="exec-log">遅延スクリプトはまだ実行されていません</pre>
+            <pre id="datalayer-log">{}</pre>
+            <pre id="consent-state">null</pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>外部イベント検証ログ（履歴）</summary>
+          <div class="details-body">
+            <div class="controls">
+              <button type="button" data-event-log-clear>ログをクリア</button>
+            </div>
+            <pre id="event-log">イベント待機中...</pre>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <button type="button" data-cjar-open>Cookie設定を変更（Footer トリガー）</button>
+      <span>標準モード（GCM v2 なし）</span>
+    </footer>
+
+    <script type="text/plain" data-cookie-category="analytics">
+      document.cookie = '_ga=GA1.1.100001; path=/; max-age=3600';
+      document.cookie = '_ga_DEMO=GS1.1.200002; path=/; max-age=3600';
+      window.__cjarTestAppendLog?.('[analytics] 遅延スクリプトが実行され _ga / _ga_DEMO を設定しました');
+      window.__cjarTestRefresh?.();
+    </script>
+    <script type="text/plain" data-cookie-category="marketing">
+      document.cookie = '_fbp=fb.1.300003; path=/; max-age=3600';
+      window.__cjarTestAppendLog?.('[marketing] 遅延スクリプトが実行され _fbp を設定しました');
+      window.__cjarTestRefresh?.();
+    </script>
+    <script type="module" src="/demo/page-theme.js"></script>
+    <script type="module" src="/demo/event-toast.js"></script>
+    <script type="module" src="/demo/test-harness.js"></script>
+  </body>
+</html>
