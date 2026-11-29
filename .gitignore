@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-site/
+.wrangler/
+coverage/
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
+.env
+.env.*

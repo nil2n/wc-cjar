@@ -1,0 +1,45 @@
+{
+  "name": "@nil2n/cjar",
+  "version": "0.0.1",
+  "description": "Zero-dependency standalone Web Component for frontend-only cookie consent management.",
+  "homepage": "https://nil2n.com/wc/cjar/",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nil2n/wc-cjar.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/cjar.js",
+  "module": "./dist/cjar.js",
+  "types": "./dist/cjar.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/cjar.d.ts",
+      "import": "./dist/cjar.js"
+    },
+    "./iife": "./dist/cjar.iife.js"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp pack",
+    "build:site": "vp pack && vp build && mkdir -p dist-site/wc/cjar/dist && cp dist/cjar.iife.js dist-site/wc/cjar/dist/cjar.iife.js",
+    "preview": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "test": "vp test run",
+    "test:watch": "vp test"
+  },
+  "devDependencies": {
+    "happy-dom": "latest",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.8.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "packageManager": "pnpm@10.30.3"
+}

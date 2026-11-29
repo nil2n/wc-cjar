@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nil2n-wc-cjar",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist-site",
+  },
+  "routes": [
+    {
+      "pattern": "nil2n.com/wc/cjar*",
+      "zone_name": "nil2n.com",
+    },
+  ],
+}
