@@ -20,12 +20,17 @@
       "types": "./dist/cjar.d.ts",
       "import": "./dist/cjar.js"
     },
-    "./iife": "./dist/cjar.iife.js"
+    "./iife": "./dist/cjar.iife.js",
+    "./banner": {
+      "types": "./dist/cjar-banner.d.ts",
+      "import": "./dist/cjar-banner.js"
+    },
+    "./banner/iife": "./dist/cjar-banner.iife.js"
   },
   "scripts": {
     "dev": "vp dev",
     "build": "vp pack",
-    "build:site": "vp pack && vp build && mkdir -p dist-site/dist && cp dist/cjar.iife.js dist-site/dist/cjar.iife.js",
+    "build:site": "vp pack && vp build && mkdir -p dist-site/dist && cp dist/cjar.iife.js dist/cjar-banner.iife.js dist-site/dist/",
     "preview": "vp preview",
     "check": "vp check",
     "lint": "vp lint",
@@ -35,8 +40,8 @@
   },
   "devDependencies": {
     "happy-dom": "latest",
-    "typescript": "^7.0.2",
-    "vite-plus": "^1.8.0"
+    "typescript": "^7.1.2",
+    "vite-plus": "^1.12.0"
   },
   "engines": {
     "node": ">=22.18.0"

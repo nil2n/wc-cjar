@@ -656,6 +656,8 @@ td.value-cell {
   padding: 1px 4px;
   border-radius: 3px;
   font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 @media (max-width: 720px) {
@@ -746,7 +748,8 @@ td.value-cell {
 
   td:nth-child(2)::before,
   td:nth-child(3)::before,
-  td:nth-child(4)::before {
+  td:nth-child(4)::before,
+  td:nth-child(5)::before {
     display: block;
     margin-block-end: 2px;
     font-size: 0.75rem;
@@ -764,6 +767,10 @@ td.value-cell {
 
   td:nth-child(4)::before {
     content: var(--label-4);
+  }
+
+  td:nth-child(5)::before {
+    content: var(--label-5);
   }
 }
 

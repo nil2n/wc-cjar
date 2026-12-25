@@ -29,6 +29,31 @@ Place in `<head>` before Google Tag Manager / `gtag.js` so `consent default` run
 
 _(Privacy policy links default to `target="_blank"` with `rel="noopener noreferrer"`, an external-link icon, and screen-reader notice; set `data-policy-target="_self"` or `policy-target="_self"` to open in the same tab.)_
 
+## Compact Banner (`<cjar-banner>`)
+
+If you only need a compact Accept / Reject notification banner without the preferences modal or per-category switches, use the dedicated `<cjar-banner>` entry point (`dist/cjar-banner.iife.js` / `@nil2n/cjar/banner`):
+
+```html
+<script
+  src="/dist/cjar-banner.iife.js"
+  data-auto-mount
+  data-gcm="true"
+  data-lang="ja"
+  data-policy-version="1.0"
+  data-policy-url="/privacy"
+></script>
+```
+
+Or declaratively:
+
+```html
+<script src="/dist/cjar-banner.iife.js"></script>
+<cjar-banner lang="ja" gcm="true" policy-version="1.0" policy-url="/privacy"></cjar-banner>
+```
+
+- **Footer restoration**: Adding `data-cjar-open` to any footer button or link (or calling `window.Cjar.openBanner()`) re-displays the banner without clearing saved consent; pressing `Escape` dismisses a reopened banner without changing consent. `data-cjar-reset` clears consent and re-opens the banner.
+- **Storage compatibility**: `<cjar-banner>` uses the exact same `cjar_consent` record format, Google Consent Mode v2 signals, and deferred script/iframe gating as `<cjar-consent>`.
+
 ## Declarative `<cjar-consent>` + JSON Config
 
 Place `<cjar-consent>` at the top of `<body>` (for example, right after a skip link) so keyboard users can reach the consent banner immediately without tabbing past the footer. Auto-mounting (`data-auto-mount` or `Cjar.init()`) also inserts right after any leading skip link(s) (`a[href^="#"]`) or prepends to `<body>`. The banner uses the browser Top Layer (`popover="manual"`) so host-page `z-index` or `isolation` stacking contexts cannot cover it.
@@ -164,22 +189,22 @@ Skin (`skin` / `data-skin` / `setSkin()`) controls geometry and layout: `minimal
 
 Palette (`palette` / `data-palette` / `setPalette()`) controls the color scheme independently of `skin` and `theme`: `navy` (default corporate dark navy), `green` (calm dark green), or `neutral` (monochrome).
 
-| Variable                | Purpose                                           |
-| :---------------------- | :------------------------------------------------ |
-| `--cjar-bg`             | Banner and modal background                       |
-| `--cjar-surface`        | Hover and soft category card surface              |
-| `--cjar-fg`             | Primary text color                                |
-| `--cjar-muted`          | Secondary description text color                  |
-| `--cjar-border`         | Structural divider border                         |
-| `--cjar-control-border` | Interactive button & switch border (target ≥ 3:1) |
-| `--cjar-accent`         | Primary button & active switch color              |
-| `--cjar-accent-fg`      | Text color on primary button                      |
-| `--cjar-link`           | Privacy policy link color (defaults to `accent`)  |
-| `--cjar-focus`          | `:focus-visible` outline color                    |
-| `--cjar-backdrop`       | Modal `::backdrop` overlay color                  |
-| `--cjar-radius`         | Base border radius                                |
-| `--cjar-font-family`    | Font stack inside Shadow DOM                      |
-| `--cjar-z-index`        | Banner `z-index`                                  |
+| Variable                | Purpose                                                                               |
+| :---------------------- | :------------------------------------------------------------------------------------ |
+| `--cjar-bg`             | Banner and modal background                                                           |
+| `--cjar-surface`        | Hover and soft category card surface                                                  |
+| `--cjar-fg`             | Primary text color                                                                    |
+| `--cjar-muted`          | Secondary description text color                                                      |
+| `--cjar-border`         | Structural divider border                                                             |
+| `--cjar-control-border` | Interactive button & switch border (target ≥ 3:1)                                     |
+| `--cjar-accent`         | Primary button & active switch color                                                  |
+| `--cjar-accent-fg`      | Text color on primary button                                                          |
+| `--cjar-link`           | Privacy policy link color (defaults to `accent`)                                      |
+| `--cjar-focus`          | `:focus-visible` outline color                                                        |
+| `--cjar-backdrop`       | Modal `::backdrop` overlay color                                                      |
+| `--cjar-radius`         | Base border radius                                                                    |
+| `--cjar-font-family`    | Font stack inside Shadow DOM                                                          |
+| `--cjar-z-index`        | Banner `z-index` fallback when Top Layer (`popover`) is unsupported (default: `auto`) |
 
 ```css
 cjar-consent {
@@ -209,6 +234,7 @@ Cookie consent UI alone is not sufficient for legal compliance. Pair `cjar` with
 - **Policy link & versioning**: Provide a privacy or external-transmission notice accessible before consent, and bump the policy version whenever tags or purposes change to trigger re-consent.
 - **Jurisdiction differences**: Requirements vary by region — e.g. Japan's Telecommunications Business Act (external transmission disclosures) & APPI, EU/UK GDPR & ePrivacy (prior opt-in with equal Reject/Accept prominence + Google Consent Mode v2 for Google Ads/GA4), and US state laws (CCPA/CPRA opt-out links).
 - **Frontend-only limits**: `HttpOnly` and third-party domain cookies cannot be cleared via client-side JavaScript; if server-side audit logs of consent timestamps/versions are required, listen to consent change events and forward records to your backend.
+- **Sample policy templates**: Starting templates are provided for both full ad-enabled sites ([`docs/cookie-policy-sample.ja.md`](./docs/cookie-policy-sample.ja.md), [`docs/cookie-policy-sample.en.md`](./docs/cookie-policy-sample.en.md), `policy-sample.html`) and compact banner-only sites without advertising cookies ([`docs/cookie-policy-compact-sample.ja.md`](./docs/cookie-policy-compact-sample.ja.md), [`docs/cookie-policy-compact-sample.en.md`](./docs/cookie-policy-compact-sample.en.md), `policy-sample-compact.html`). These are technical samples, not legal advice — customize them for your actual tags and obtain legal review for each site.
 
 ## Development
 

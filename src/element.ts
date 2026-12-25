@@ -1,3 +1,9 @@
+import {
+  OBSERVED_ATTRIBUTES,
+  createExternalLinkIcon,
+  readElementAttributeConfig,
+  readInlineJsonConfig,
+} from './bootstrap';
 import { resolveConfig } from './defaults';
 import { CjarManager } from './manager';
 import { CJAR_STYLES, getStyleSheet } from './styles';
@@ -19,11 +25,8 @@ import {
   type GcmConsentMap,
   type LocaleCode,
   type PaletteMode,
-  type PolicyTarget,
   type ResolvedCjarConfig,
-  type SameSitePolicy,
   type SkinMode,
-  type StorageMode,
   type ThemeInput,
   type ThemeMode,
 } from './types';
@@ -131,42 +134,6 @@ function getTemplate(): HTMLTemplateElement {
   `;
   cachedTemplate = template;
   return template;
-}
-
-const OBSERVED_ATTRIBUTES = [
-  'lang',
-  'policy-version',
-  'policy-url',
-  'policy-label',
-  'policy-target',
-  'storage',
-  'cookie-name',
-  'cookie-domain',
-  'cookie-days',
-  'host-prefix',
-  'observe-mutations',
-  'gcm',
-  'wait-for-update',
-  'position',
-  'theme',
-  'skin',
-  'palette',
-] as const;
-
-function parsePositiveInt(value: string | null): number | undefined {
-  if (!value) {
-    return undefined;
-  }
-  const parsed = Number.parseInt(value, 10);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
-}
-
-function parseNonNegativeInt(value: string | null): number | undefined {
-  if (!value) {
-    return undefined;
-  }
-  const parsed = Number.parseInt(value, 10);
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
 }
 
 function isOutsideDialog(event: PointerEvent, dialog: HTMLDialogElement): boolean {
@@ -437,8 +404,8 @@ export class CjarElement extends BaseElement {
   }
 
   private buildResolvedConfig(): ResolvedCjarConfig {
-    const inlineJson = this.readInlineJsonConfig();
-    const attrConfig = this.readAttributeConfig();
+    const inlineJson = readInlineJsonConfig(this);
+    const attrConfig = readElementAttributeConfig(this);
     return resolveConfig({
       ...inlineJson,
       ...attrConfig,
@@ -450,99 +417,6 @@ export class CjarElement extends BaseElement {
         ...this.programmaticConfig.copy,
       },
     });
-  }
-
-  private readInlineJsonConfig(): CjarConfig {
-    const script = this.querySelector<HTMLScriptElement>('script[type="application/json"]');
-    if (!script?.textContent) {
-      return {};
-    }
-    try {
-      const parsed: unknown = JSON.parse(script.textContent);
-      if (parsed && typeof parsed === 'object') {
-        return parsed as CjarConfig;
-      }
-    } catch {
-      return {};
-    }
-    return {};
-  }
-
-  private readAttributeConfig(): CjarConfig {
-    const config: CjarConfig = {};
-    const lang = this.getAttribute('lang');
-    if (lang) {
-      config.lang = lang;
-    }
-    const policyVersion = this.getAttribute('policy-version');
-    if (policyVersion) {
-      config.policyVersion = policyVersion;
-    }
-    const policyUrl = this.getAttribute('policy-url');
-    if (policyUrl) {
-      config.policyUrl = policyUrl;
-    }
-    const policyLabel = this.getAttribute('policy-label');
-    if (policyLabel) {
-      config.policyLabel = policyLabel;
-    }
-    const policyTarget = this.getAttribute('policy-target');
-    if (policyTarget === '_blank' || policyTarget === '_self') {
-      config.policyTarget = policyTarget as PolicyTarget;
-    }
-    const storage = this.getAttribute('storage');
-    if (storage === 'cookie' || storage === 'localStorage') {
-      config.storage = storage as StorageMode;
-    }
-    const cookieName = this.getAttribute('cookie-name');
-    if (cookieName) {
-      config.cookieName = cookieName;
-    }
-    const cookieDomain = this.getAttribute('cookie-domain');
-    if (cookieDomain) {
-      config.cookieDomain = cookieDomain;
-    }
-    const cookieDays = parsePositiveInt(this.getAttribute('cookie-days'));
-    if (cookieDays !== undefined) {
-      config.cookieMaxAgeDays = cookieDays;
-    }
-    const hostPrefixAttr = this.getAttribute('host-prefix');
-    if (hostPrefixAttr !== null) {
-      config.hostPrefix = hostPrefixAttr !== 'false';
-    }
-    const observeAttr = this.getAttribute('observe-mutations');
-    if (observeAttr !== null) {
-      config.observeMutations = observeAttr !== 'false';
-    }
-    const sameSite = this.getAttribute('same-site');
-    if (sameSite === 'Lax' || sameSite === 'Strict' || sameSite === 'None') {
-      config.sameSite = sameSite as SameSitePolicy;
-    }
-    const position = this.getAttribute('position');
-    if (position === 'bottom' || position === 'bottom-left' || position === 'bottom-right') {
-      config.position = position as BannerPosition;
-    }
-    const theme = this.getAttribute('theme');
-    if (theme) {
-      config.theme = theme as ThemeInput;
-    }
-    const skin = this.getAttribute('skin');
-    if (skin === 'minimal' || skin === 'soft' || skin === 'glass') {
-      config.skin = skin;
-    }
-    const palette = this.getAttribute('palette');
-    if (palette === 'navy' || palette === 'green' || palette === 'neutral') {
-      config.palette = palette;
-    }
-    const gcmAttr = this.getAttribute('gcm');
-    const waitForUpdate = parseNonNegativeInt(this.getAttribute('wait-for-update'));
-    if (gcmAttr !== null) {
-      const enabled = gcmAttr !== 'false';
-      config.gcm = waitForUpdate !== undefined ? { enabled, waitForUpdate } : enabled;
-    } else if (waitForUpdate !== undefined) {
-      config.gcm = { enabled: true, waitForUpdate };
-    }
-    return config;
   }
 
   private mountShadowDom(): void {
@@ -840,7 +714,7 @@ export class CjarElement extends BaseElement {
           const srOnly = document.createElement('span');
           srOnly.className = 'visually-hidden';
           srOnly.textContent = config.copy.policyNewTabNotice;
-          policyLink.append(srOnly, this.createExternalLinkIcon());
+          policyLink.append(srOnly, createExternalLinkIcon());
         } else {
           policyLink.removeAttribute('target');
           policyLink.removeAttribute('rel');
@@ -937,32 +811,6 @@ export class CjarElement extends BaseElement {
       li.append(header, desc);
       list.append(li);
     }
-  }
-
-  private createExternalLinkIcon(): SVGSVGElement {
-    const svgNs = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNs, 'svg');
-    svg.setAttribute('width', '13');
-    svg.setAttribute('height', '13');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-    svg.setAttribute('aria-hidden', 'true');
-
-    for (const d of [
-      'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6',
-      'M15 3h6v6',
-      'M10 14 21 3',
-    ]) {
-      const path = document.createElementNS(svgNs, 'path');
-      path.setAttribute('d', d);
-      svg.append(path);
-    }
-
-    return svg;
   }
 
   private setText(root: ShadowRoot, selector: string, value: string): void {

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <title>cjar — Cookie ポリシー記載サンプル</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script
+      src="./dist/cjar.iife.js"
+      data-auto-mount
+      data-lang="ja"
+      data-policy-version="1.0"
+      data-policy-url="./policy-sample.html"
+      data-policy-target="_self"
+    ></script>
+    <link rel="stylesheet" href="/demo/test-shared.css" />
+    <style>
+      .policy-variant-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .policy-variant-nav a {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border: 1px solid var(--control-border);
+        border-radius: 4px;
+        font-size: 0.875rem;
+        text-decoration: none;
+        color: var(--fg);
+      }
+
+      .policy-variant-nav a[aria-current='page'] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-fg);
+        font-weight: 600;
+      }
+
+      .policy-notice {
+        padding: 14px 16px;
+        border: var(--policy-notice-border-width, 1px) solid var(--control-border);
+        background: var(--surface);
+        font-size: 0.875rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .policy-notice strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .policy-meta {
+        margin: 0 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px 16px;
+        font-size: 0.875rem;
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .policy-meta dt {
+        font-weight: 600;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      .policy-meta dd {
+        margin: 2px 0 0;
+      }
+
+      .policy-section {
+        padding-top: 18px;
+      }
+
+      .policy-section p,
+      .policy-section li {
+        font-size: 0.9375rem;
+        line-height: 1.7;
+      }
+
+      .policy-section ul,
+      .policy-section ol {
+        margin: 8px 0 12px;
+        padding-left: 22px;
+      }
+
+      .policy-section h3 {
+        margin: 14px 0 6px;
+        font-size: 1rem;
+      }
+
+      .policy-notice,
+      .policy-section p,
+      .policy-section li,
+      .policy-section td {
+        line-break: strict;
+        word-break: auto-phrase;
+        overflow-wrap: break-word;
+        text-wrap: pretty;
+        hanging-punctuation: allow-end;
+      }
+
+      .policy-section h2,
+      .policy-section h3 {
+        text-wrap: balance;
+      }
+
+      .policy-notice code,
+      .policy-section code {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+
+      .policy-actions {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .policy-category-table,
+      .policy-transmission-table {
+        table-layout: fixed;
+      }
+
+      .policy-category-table thead th,
+      .policy-transmission-table thead th {
+        white-space: nowrap;
+      }
+
+      .policy-category-table thead th:nth-child(1),
+      .policy-category-table tbody th {
+        width: 20%;
+        min-width: 0;
+      }
+
+      .policy-category-table thead th:nth-child(2) {
+        width: 18%;
+      }
+
+      .policy-category-table thead th:nth-child(3) {
+        width: 26%;
+      }
+
+      .policy-category-table thead th:nth-child(4) {
+        width: 36%;
+      }
+
+      .policy-transmission-table thead th:nth-child(1),
+      .policy-transmission-table tbody th {
+        width: 16%;
+        min-width: 0;
+      }
+
+      .policy-transmission-table thead th:nth-child(2) {
+        width: 14%;
+      }
+
+      .policy-transmission-table thead th:nth-child(3) {
+        width: 24%;
+      }
+
+      .policy-transmission-table thead th:nth-child(4) {
+        width: 21%;
+      }
+
+      .policy-transmission-table thead th:nth-child(5) {
+        width: 25%;
+      }
+
+      .policy-transmission-table td a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      @container (width < 680px) {
+        .policy-category-table,
+        .policy-transmission-table {
+          table-layout: auto;
+        }
+
+        .policy-category-table thead th:nth-child(n),
+        .policy-category-table tbody th,
+        .policy-transmission-table thead th:nth-child(n),
+        .policy-transmission-table tbody th {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+    <header class="page-header">
+      <div class="page-header-top">
+        <div>
+          <h1>
+            <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect fill="currentColor" x="13" y="2.5" width="6" height="2.6" rx="1.3" />
+              <rect fill="currentColor" x="8.5" y="5.5" width="15" height="3.2" rx="1.6" />
+              <path
+                stroke="currentColor"
+                d="M10.5 8.7v2c0 .9-.6 1.7-1.4 2.1C7 14 5.5 16.1 5.5 18.8v4.7A4.5 4.5 0 0 0 10 28h12a4.5 4.5 0 0 0 4.5-4.5v-4.7c0-2.7-1.5-4.8-3.6-6-.8-.4-1.4-1.2-1.4-2.1v-2"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                stroke="currentColor"
+                d="M16.8 14.4a3.1 3.1 0 0 0 4.3 4.3 5.2 5.2 0 1 1-4.3-4.3Z"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+              />
+              <circle fill="currentColor" cx="14.2" cy="18.2" r="1.1" />
+              <circle fill="currentColor" cx="17.6" cy="20.6" r="1.1" />
+              <circle fill="currentColor" cx="14.6" cy="21.8" r="1" />
+            </svg>
+            cjar
+          </h1>
+          <button
+            type="button"
+            class="version-badge"
+            data-changelog-open
+            aria-haspopup="dialog"
+            aria-label="バージョン v0.0.1 の改定歴を表示"
+            title="改定歴を表示"
+          >
+            v0.0.1
+          </button>
+          <p class="page-subtitle">
+            <code>@nil2n/cjar</code> 導入サイト向け Cookie
+            ポリシー記載サンプル（要・サイト別法務確認）
+          </p>
+        </div>
+        <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
+          <button type="button" data-page-theme="system" aria-pressed="true">自動</button>
+          <button type="button" data-page-theme="light" aria-pressed="false">ライト</button>
+          <button type="button" data-page-theme="dark" aria-pressed="false">ダーク</button>
+        </div>
+      </div>
+      <nav class="mode-nav" aria-label="ページ切り替え">
+        <a href="./">トップ / 導入法</a>
+        <a href="./reference.html">設定 / API リファレンス</a>
+        <a href="./test-standard.html">標準モードテスト</a>
+        <a href="./test-cookie.html">GCM v2 テスト</a>
+        <a href="./test-banner.html">コンパクト版テスト</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <nav class="policy-variant-nav" aria-label="ポリシーサンプル種別切り替え">
+        <a href="./policy-sample.html" aria-current="page"
+          >フル版・広告含む（&lt;cjar-consent&gt;）</a
+        >
+        <a href="./policy-sample-compact.html"
+          >コンパクト版・通知バナーのみ（&lt;cjar-banner&gt;）</a
+        >
+      </nav>
+
+      <div class="policy-notice" role="note">
+        <strong>法的確認に関する重要なご注意（実用サンプルテンプレート）</strong>
+        本ページは
+        <code>@nil2n/cjar</code>
+        を導入するサイト向けにそのままたたき台として使える構成例を示した技術サンプルであり、<strong>法的助言ではありません。</strong>実際に公開する際は、<code
+          >{{...}}</code
+        >
+        の箇所や外部送信表を自社の利用タグ・送信先・送信情報・保管期間・適用法令（電気通信事業法 外部送信規律、個人情報保護法、GDPR
+        / ePrivacy、CCPA / CPRA
+        等）に合わせて必ず調整し、<strong>サイトごとに法務担当者または専門家による法的確認を行ってください。</strong>Markdown
+        版は <code>docs/cookie-policy-sample.ja.md</code> /
+        <code>docs/cookie-policy-sample.en.md</code> に収録しています。
+      </div>
+
+      <dl class="policy-meta">
+        <div>
+          <dt>事業者名</dt>
+          <dd><code>{{運営者名}}</code></dd>
+        </div>
+        <div>
+          <dt>対象サイト</dt>
+          <dd><code>{{サイト名}}</code>（<code>{{サイトURL}}</code>）</dd>
+        </div>
+        <div>
+          <dt>ポリシー版数</dt>
+          <dd><code>{{バージョン 例: 1.0}}</code>（<code>policy-version</code> と同期）</dd>
+        </div>
+        <div>
+          <dt>制定・最終改定日</dt>
+          <dd><code>{{改定日 例: 2026年12月25日}}</code></dd>
+        </div>
+      </dl>
+
+      <section class="policy-section" aria-labelledby="policy-s1">
+        <h2 id="policy-s1">1. Cookie 等の定義と利用目的</h2>
+        <p>
+          <code>{{運営者名}}</code
+          >（以下「当社」といいます）は、<code>{{サイト名}}</code>（以下「本サイト」といいます）において、お客様の利便性向上やサービス改善のために、Cookie
+          およびこれに類似する技術（ブラウザのローカルストレージ、セッションストレージ、Web
+          ビーコン、タグ／SDK 等を含みます。以下総称して「Cookie 等」といいます）を使用しています。
+        </p>
+        <p>
+          Cookie
+          とは、お客様が本サイトを閲覧した際にブラウザに保存される小さなテキストファイルです。Cookie
+          等にはお客様が入力した氏名・住所・電話番号など直接個人を特定する情報は通常含まれませんが、当社が保有する他の情報と照合される場合など、法令上「個人情報」または「個人関連情報」に該当する場合は、別途定める<a
+            href="{{プライバシーポリシーURL}}"
+            >プライバシーポリシー</a
+          >に従って適切に取り扱います。
+        </p>
+        <p>当社は、以下の目的で Cookie 等を利用します。</p>
+        <ul>
+          <li>サイトのセキュリティ維持、不正アクセス防止、および同意状態の記録（必須機能）</li>
+          <li>表示言語やカラーテーマなど、お客様が選択した表示設定の保持</li>
+          <li>アクセス数・閲覧経路・滞在状況などの統計的な計測とコンテンツ・UI の改善</li>
+          <li>広告の配信、効果測定、およびお客様の関心に応じた情報提供（※利用する場合のみ記載）</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="policy-s2">
+        <h2 id="policy-s2">2. 利用する Cookie のカテゴリ・主な保存項目・保存期間</h2>
+        <p>
+          本サイトでは、利用目的に応じて以下の 4 カテゴリに分類して Cookie
+          等を管理しています。必須以外のカテゴリについては、お客様の設定モーダルまたは同意バナーでの選択に基づき有効化されます。
+        </p>
+        <div class="table-wrapper doc-table" tabindex="0">
+          <table
+            class="policy-category-table"
+            style="
+              --label-1: 'カテゴリ';
+              --label-2: '区分';
+              --label-3: '主な Cookie・保存期間の例';
+              --label-4: '利用目的の概要';
+            "
+          >
+            <caption>
+              Cookie の利用カテゴリ・保存項目・保存期間一覧
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">カテゴリ</th>
+                <th scope="col">区分</th>
+                <th scope="col">主な Cookie・保存期間</th>
+                <th scope="col">利用目的の概要</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">必須 Cookie</th>
+                <td>必須（常に有効）</td>
+                <td><code>cjar_consent</code>（180日）、セッション識別子（セッション終了まで）</td>
+                <td>
+                  サイトの基本動作、セキュリティ維持、およびお客様の Cookie
+                  同意状態の保持に不可欠なため無効化できません。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">機能・設定 Cookie</th>
+                <td>任意（同意に基づく）</td>
+                <td>言語・表示テーマ設定等（ブラウザ保存 / <code>{{保存期間}}</code>）</td>
+                <td>
+                  選択された言語や表示設定を記憶し、次回以降の閲覧体験を快適にするために使用します。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">分析 Cookie</th>
+                <td>任意（同意に基づく）</td>
+                <td>
+                  <code>_ga</code
+                  >（最大2年）、<code>_ga_*</code>（最大2年）、<code>_gid</code>（24時間）
+                </td>
+                <td>
+                  ページビュー、参照元、利用状況を個人を特定しない統計データとして計測し、サイト改善に活用します。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">マーケティング Cookie</th>
+                <td>任意（同意に基づく）</td>
+                <td><code>_gcl_au</code>（90日）、<code>_fbp</code>（90日）</td>
+                <td>
+                  広告のコンバージョン計測、効果分析、および関心に合わせた広告配信のために使用します。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="policy-section" aria-labelledby="policy-s3">
+        <h2 id="policy-s3">3. 外部送信に関する公表事項（サンプル表）</h2>
+        <p>
+          電気通信事業法に基づく外部送信規律その他関連法令に対応するため、本サイトから外部事業者に送信される情報・送信先・利用目的等の例を記載しています。<strong
+            >実際に本サイトへ設置しているサービスのみを残し、未使用の行は削除・不足分は追記してください。</strong
+          >
+        </p>
+        <div class="table-wrapper doc-table" tabindex="0">
+          <table
+            class="policy-transmission-table"
+            style="
+              --label-1: '送信先事業者名';
+              --label-2: 'サービス名';
+              --label-3: '送信される情報の例';
+              --label-4: '利用目的';
+              --label-5: 'ポリシー / オプトアウト';
+            "
+          >
+            <caption>
+              外部送信先・送信情報・利用目的の記載例
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">送信先事業者名</th>
+                <th scope="col">サービス名</th>
+                <th scope="col">送信される情報の例</th>
+                <th scope="col">利用目的</th>
+                <th scope="col">ポリシー / オプトアウト</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Google LLC</th>
+                <td>Google Analytics 4</td>
+                <td>
+                  閲覧ページ URL、リファラー、IP アドレス（匿名化等）、端末・ブラウザ情報、Cookie
+                  ID（<code>_ga</code> 等）
+                </td>
+                <td>アクセス状況の統計的分析および本サイトの品質・利便性向上のため</td>
+                <td>
+                  <code>https://policies.google.com/privacy</code><br />
+                  <code>https://tools.google.com/dlpage/gaoptout</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Google LLC</th>
+                <td>Google 広告 / Google Consent Mode v2</td>
+                <td>閲覧ページ URL、広告クリック識別子、コンバージョン情報、同意シグナル状態</td>
+                <td>広告効果測定、配信最適化、および同意状態に応じた計測制御のため</td>
+                <td>
+                  <code>https://policies.google.com/technologies/ads</code><br />
+                  <code>https://adssettings.google.com/</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Meta Platforms, Inc.</th>
+                <td>Meta Pixel（※利用時のみ）</td>
+                <td>
+                  閲覧ページ URL、リファラー、HTTP ヘッダ、イベント情報、Cookie
+                  ID（<code>_fbp</code>）
+                </td>
+                <td>Meta 広告の配信効果測定および類似オーディエンス配信のため</td>
+                <td>
+                  <code>https://www.facebook.com/privacy/policy/</code><br />
+                  <code>https://www.facebook.com/adpreferences/</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>{{例: 外部埋込提供元}}</code></th>
+                <td><code>{{例: YouTube / Google Maps 等の埋め込み}}</code></td>
+                <td>閲覧ページ URL、IP アドレス、ブラウザ情報、再生・操作履歴</td>
+                <td>動画・地図等の外部コンテンツを本サイト上で表示・再生するため</td>
+                <td><code>{{送信先のプライバシーポリシーURL}}</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="policy-section" aria-labelledby="policy-s4">
+        <h2 id="policy-s4">4. 同意の変更・撤回およびブラウザ設定による無効化</h2>
+        <h3>4-1. 本サイト内の Cookie 設定から変更・撤回する方法</h3>
+        <p>
+          お客様は、本サイト下部または以下のボタンからいつでもカテゴリ別の同意設定を変更・撤回できます。
+        </p>
+        <p>
+          同意を撤回した場合、本サイトが制御可能な 1st-party
+          Cookie（<code>_ga</code>、<code>_gid</code>、<code>_fbp</code>
+          等）は自動的に削除され、該当カテゴリのタグ実行は停止されます。なお、すでに外部事業者へ送信済みの情報や、<code
+            >HttpOnly</code
+          >
+          属性が付与された Cookie、およびサードパーティドメイン配下に保存された Cookie
+          はブラウザ仕様上クライアント側スクリプトから削除できないため、前項の各事業者オプトアウトページまたは下記のブラウザ設定より削除・無効化してください。
+        </p>
+        <div class="policy-actions">
+          <button type="button" data-cjar-open>Cookie設定を開く</button>
+          <button type="button" data-cjar-reset>同意をリセット</button>
+        </div>
+
+        <h3>4-2. ご利用ブラウザの設定から無効化・削除する方法</h3>
+        <p>
+          主要なブラウザでは、設定画面から Cookie の受け入れ制限や保存済み Cookie
+          の削除を行えます。ただし、必須 Cookie
+          まで無効化すると本サイトの一部機能が正常に動作しない場合があります。
+        </p>
+        <ul>
+          <li>
+            <strong>Google Chrome</strong>: 設定 → プライバシーとセキュリティ → サードパーティ
+            Cookie / 閲覧履歴データの削除
+          </li>
+          <li>
+            <strong>Safari（macOS / iOS）</strong>: 設定（環境設定）→ プライバシー → すべての Cookie
+            をブロック / Web サイトデータを管理
+          </li>
+          <li>
+            <strong>Microsoft Edge</strong>: 設定 → Cookie とサイトのアクセス許可 → Cookie
+            とサイトデータの管理と削除
+          </li>
+          <li>
+            <strong>Mozilla Firefox</strong>: 設定 → プライバシーとセキュリティ → Cookie
+            とサイトデータ
+          </li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="policy-s5">
+        <h2 id="policy-s5">5. 越境データ移転および対象地域ごとの補足（該当する場合に記載）</h2>
+        <ul>
+          <li>
+            <strong>外国にある第三者への提供・越境移転</strong>:
+            上記外部送信先のうち国外（米国等）に所在する事業者を利用する場合、当該国における個人情報保護制度等をご確認のうえ、必要に応じて<a
+              href="{{プライバシーポリシーURL}}"
+              >プライバシーポリシー</a
+            >に記載した保護措置とあわせて公表してください。
+          </li>
+          <li>
+            <strong>EEA / 英国等のユーザー向け（GDPR / ePrivacy 対象サイトの場合）</strong>:
+            必須以外の Cookie
+            等はお客様の事前同意（オプトイン）なしには有効化されず、同意後も撤回権・アクセス権等の権利を行使できます。
+          </li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="policy-s6">
+        <h2 id="policy-s6">6. 本ポリシーの改定およびお問い合わせ窓口</h2>
+        <p>
+          当社は、法令の改正、外部サービスの追加・変更、または運用見直しに伴い、本ポリシーを改定することがあります。重要な変更や新たな送信先・利用目的を追加する場合は、ポリシー版数（現在:
+          <code>{{バージョン 例: 1.0}}</code
+          >）を更新し、本サイト上で改めて同意または確認を求めます。
+        </p>
+        <ul>
+          <li><strong>事業者名</strong>: <code>{{運営者名}}</code></li>
+          <li><strong>所在地</strong>: <code>{{事業者所在地}}</code></li>
+          <li><strong>担当窓口</strong>: <code>{{個人情報・Cookie 管理担当窓口}}</code></li>
+          <li>
+            <strong>お問い合わせ先</strong>: <code>{{お問い合わせURL または メールアドレス}}</code>
+          </li>
+          <li>
+            <strong>プライバシーポリシー本体</strong>: <code>{{プライバシーポリシーURL}}</code>
+          </li>
+        </ul>
+        <p style="font-size: 0.875rem; color: var(--muted)">
+          改定履歴: <code>{{2026年12月25日}}</code> — 版数 <code>{{1.0}}</code> 制定
+        </p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="controls">
+        <button type="button" data-cjar-open>Cookie設定を変更</button>
+        <button type="button" data-cjar-reset>同意をリセット</button>
+      </div>
+      <span>@nil2n/cjar</span>
+    </footer>
+
+    <script type="module" src="/demo/page-theme.js"></script>
+  </body>
+</html>

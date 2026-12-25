@@ -77,6 +77,7 @@
         <a href="./reference.html" aria-current="page">設定 / API リファレンス</a>
         <a href="./test-standard.html">標準モードテスト</a>
         <a href="./test-cookie.html">GCM v2 テスト</a>
+        <a href="./test-banner.html">コンパクト版テスト</a>
       </nav>
     </header>
 
@@ -561,7 +562,7 @@ document.addEventListener('cjar:reset', () =&gt; {
   --cjar-backdrop: rgba(0, 0, 0, 0.48);
   --cjar-radius: 4px;
   --cjar-font-family: inherit;
-  --cjar-z-index: 2147483000;
+  --cjar-z-index: auto; /* Top Layer (popover) 非対応環境向けのフォールバック */
 }</code></pre>
           </div>
         </details>

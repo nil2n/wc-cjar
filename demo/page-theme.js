@@ -206,7 +206,7 @@ function applyStoredCjarPrefs() {
       syncOptionButtons(group, saved);
     }
   }
-  if (!cjar || !document.querySelector('cjar-consent')) {
+  if (!cjar || !document.querySelector('cjar-consent, cjar-banner')) {
     return;
   }
   isApplyingCjarPrefs = true;
