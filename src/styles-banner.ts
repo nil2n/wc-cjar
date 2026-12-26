@@ -256,19 +256,6 @@ export const CJAR_BANNER_BASE_RULES = `
     margin: 0;
   }
 
-  .banner-desc ::slotted(*) {
-    margin: 0;
-    font-size: inherit;
-    line-height: inherit;
-    color: inherit;
-  }
-
-  .banner-desc ::slotted(a) {
-    color: var(--_cjar-link);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
   [part~='policy-link'] {
     display: inline-flex;
     align-items: center;

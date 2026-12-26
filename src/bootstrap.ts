@@ -22,6 +22,10 @@ export const OBSERVED_ATTRIBUTES = [
   'policy-url',
   'policy-label',
   'policy-target',
+  'banner-title',
+  'banner-description',
+  'accept-label',
+  'reject-label',
   'storage',
   'cookie-name',
   'cookie-domain',
@@ -86,6 +90,18 @@ export function readElementAttributeConfig(el: Element): CjarConfig {
   const policyLabel = el.getAttribute('policy-label');
   if (policyLabel) {
     config.policyLabel = policyLabel;
+  }
+  const bannerTitle = el.getAttribute('banner-title')?.trim();
+  const bannerDescription = el.getAttribute('banner-description')?.trim();
+  const acceptLabel = el.getAttribute('accept-label')?.trim();
+  const rejectLabel = el.getAttribute('reject-label')?.trim();
+  if (bannerTitle || bannerDescription || acceptLabel || rejectLabel) {
+    config.copy = {
+      ...(bannerTitle ? { bannerTitle } : {}),
+      ...(bannerDescription ? { bannerDescription } : {}),
+      ...(acceptLabel ? { acceptAll: acceptLabel } : {}),
+      ...(rejectLabel ? { rejectAll: rejectLabel } : {}),
+    };
   }
   const policyTarget = el.getAttribute('policy-target');
   if (policyTarget === '_blank' || policyTarget === '_self') {
@@ -195,6 +211,18 @@ export function readScriptBootstrapConfig(script: HTMLScriptElement | null): Boo
   }
   if (dataset['policyLabel']) {
     config.policyLabel = dataset['policyLabel'];
+  }
+  const bannerTitle = dataset['bannerTitle']?.trim();
+  const bannerDescription = dataset['bannerDescription']?.trim();
+  const acceptLabel = dataset['acceptLabel']?.trim();
+  const rejectLabel = dataset['rejectLabel']?.trim();
+  if (bannerTitle || bannerDescription || acceptLabel || rejectLabel) {
+    config.copy = {
+      ...(bannerTitle ? { bannerTitle } : {}),
+      ...(bannerDescription ? { bannerDescription } : {}),
+      ...(acceptLabel ? { acceptAll: acceptLabel } : {}),
+      ...(rejectLabel ? { rejectAll: rejectLabel } : {}),
+    };
   }
   if (dataset['policyTarget'] === '_blank' || dataset['policyTarget'] === '_self') {
     config.policyTarget = dataset['policyTarget'];

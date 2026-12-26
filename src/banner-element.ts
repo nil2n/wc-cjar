@@ -68,7 +68,7 @@ function getBannerTemplate(): HTMLTemplateElement {
       <div class="banner-content">
         <h2 id="cjar-banner-title"></h2>
         <div class="banner-desc">
-          <slot name="banner-description"><p id="cjar-banner-desc"></p></slot>
+          <p id="cjar-banner-desc"></p>
         </div>
         <a id="cjar-policy-link" part="policy-link" hidden></a>
       </div>
@@ -176,6 +176,14 @@ export class CjarBannerElement extends BaseElement {
       delete this.programmaticConfig.policyTarget;
     } else if (name === 'policy-label') {
       delete this.programmaticConfig.policyLabel;
+    } else if (name === 'banner-title' && this.programmaticConfig.copy) {
+      delete this.programmaticConfig.copy.bannerTitle;
+    } else if (name === 'banner-description' && this.programmaticConfig.copy) {
+      delete this.programmaticConfig.copy.bannerDescription;
+    } else if (name === 'accept-label' && this.programmaticConfig.copy) {
+      delete this.programmaticConfig.copy.acceptAll;
+    } else if (name === 'reject-label' && this.programmaticConfig.copy) {
+      delete this.programmaticConfig.copy.rejectAll;
     } else if (name === 'position') {
       delete this.programmaticConfig.position;
     } else if (name === 'reserve-space') {
@@ -618,12 +626,9 @@ export class CjarBannerElement extends BaseElement {
     if (policyLink) {
       if (config.policyUrl) {
         policyLink.href = config.policyUrl;
-        const labelSlot = document.createElement('slot');
-        labelSlot.name = 'policy-label';
-        const labelFallback = document.createElement('span');
-        labelFallback.textContent = config.copy.policyLinkLabel;
-        labelSlot.append(labelFallback);
-        policyLink.replaceChildren(labelSlot);
+        const labelEl = document.createElement('span');
+        labelEl.textContent = config.copy.policyLinkLabel;
+        policyLink.replaceChildren(labelEl);
         if (config.policyTarget === '_blank') {
           policyLink.target = '_blank';
           policyLink.rel = 'noopener noreferrer';

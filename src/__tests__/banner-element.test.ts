@@ -171,18 +171,14 @@ describe('CjarBannerElement', () => {
     expect(fullEl.shadowRoot?.querySelector<HTMLElement>('[part~="banner"]')?.hidden).toBe(true);
   });
 
-  it('reflects theme, skin, palette, position, and lang attributes and supports banner slots', () => {
+  it('reflects theme, skin, palette, position, lang, and copy attributes without slots', () => {
     const el = document.createElement(CJAR_BANNER_TAG_NAME) as CjarBannerElement;
     el.setAttribute('lang', 'en');
     el.setAttribute('theme', 'dark-only');
     el.setAttribute('skin', 'soft');
     el.setAttribute('palette', 'green');
     el.setAttribute('position', 'bottom-right');
-
-    const desc = document.createElement('p');
-    desc.slot = 'banner-description';
-    desc.textContent = 'Custom compact notice';
-    el.append(desc);
+    el.setAttribute('banner-description', 'Custom compact notice');
 
     document.body.append(el);
 
@@ -193,9 +189,10 @@ describe('CjarBannerElement', () => {
     expect(el.getAttribute('position')).toBe('bottom-right');
     expect(el.shadowRoot?.querySelector('[data-action="reject-all"]')?.textContent).toBe('Reject');
     expect(el.shadowRoot?.querySelector('[data-action="accept-all"]')?.textContent).toBe('Accept');
-
-    const slot = el.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="banner-description"]');
-    expect(slot?.assignedElements()).toEqual([desc]);
+    expect(el.shadowRoot?.querySelector('slot')).toBeNull();
+    expect(el.shadowRoot?.querySelector('#cjar-banner-desc')?.textContent).toBe(
+      'Custom compact notice',
+    );
   });
 
   it('reserves bottom padding on document.body while visible when reserve-space is enabled', () => {

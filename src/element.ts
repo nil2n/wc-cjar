@@ -55,7 +55,7 @@ function getTemplate(): HTMLTemplateElement {
       <div class="banner-content">
         <h2 id="cjar-banner-title"></h2>
         <div class="banner-desc">
-          <slot name="banner-description"><p id="cjar-banner-desc"></p></slot>
+          <p id="cjar-banner-desc"></p>
         </div>
         <a id="cjar-policy-link" part="policy-link" hidden></a>
       </div>
@@ -106,7 +106,7 @@ function getTemplate(): HTMLTemplateElement {
       </header>
       <div class="modal-body">
         <div class="modal-desc">
-          <slot name="modal-description"><p id="cjar-modal-desc"></p></slot>
+          <p id="cjar-modal-desc"></p>
         </div>
         <ul class="categories" id="cjar-categories"></ul>
       </div>
@@ -228,6 +228,14 @@ export class CjarElement extends BaseElement {
       delete this.programmaticConfig.policyTarget;
     } else if (name === 'policy-label') {
       delete this.programmaticConfig.policyLabel;
+    } else if (name === 'banner-title' && this.programmaticConfig.copy) {
+      delete this.programmaticConfig.copy.bannerTitle;
+    } else if (name === 'banner-description' && this.programmaticConfig.copy) {
+      delete this.programmaticConfig.copy.bannerDescription;
+    } else if (name === 'accept-label' && this.programmaticConfig.copy) {
+      delete this.programmaticConfig.copy.acceptAll;
+    } else if (name === 'reject-label' && this.programmaticConfig.copy) {
+      delete this.programmaticConfig.copy.rejectAll;
     } else if (name === 'position') {
       delete this.programmaticConfig.position;
     } else if (name === 'reserve-space') {
@@ -708,12 +716,9 @@ export class CjarElement extends BaseElement {
     if (policyLink) {
       if (config.policyUrl) {
         policyLink.href = config.policyUrl;
-        const labelSlot = document.createElement('slot');
-        labelSlot.name = 'policy-label';
-        const labelFallback = document.createElement('span');
-        labelFallback.textContent = config.copy.policyLinkLabel;
-        labelSlot.append(labelFallback);
-        policyLink.replaceChildren(labelSlot);
+        const labelEl = document.createElement('span');
+        labelEl.textContent = config.copy.policyLinkLabel;
+        policyLink.replaceChildren(labelEl);
         if (config.policyTarget === '_blank') {
           policyLink.target = '_blank';
           policyLink.rel = 'noopener noreferrer';
@@ -807,12 +812,9 @@ export class CjarElement extends BaseElement {
 
       const desc = document.createElement('div');
       desc.className = 'category-desc';
-      const descSlot = document.createElement('slot');
-      descSlot.name = `category-description-${category.id}`;
-      const descFallback = document.createElement('p');
-      descFallback.textContent = category.description;
-      descSlot.append(descFallback);
-      desc.append(descSlot);
+      const descText = document.createElement('p');
+      descText.textContent = category.description;
+      desc.append(descText);
 
       li.append(header, desc);
       list.append(li);

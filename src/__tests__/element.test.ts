@@ -366,56 +366,45 @@ describe('CjarElement', () => {
     expect(policyLink?.textContent).toBe('Privacy policy');
   });
 
-  it('supports named slots for banner, modal, and category descriptions', () => {
+  it('supports unified attribute and JSON copy overrides without slots', () => {
     const el = document.createElement(CJAR_TAG_NAME) as CjarElement;
     el.setAttribute('storage', 'localStorage');
-
-    const bannerOverride = document.createElement('p');
-    bannerOverride.slot = 'banner-description';
-    bannerOverride.textContent = 'Custom banner description';
-
-    const modalOverride = document.createElement('p');
-    modalOverride.slot = 'modal-description';
-    modalOverride.textContent = 'Custom modal description';
-
-    const analyticsOverride = document.createElement('p');
-    analyticsOverride.slot = 'category-description-analytics';
-    analyticsOverride.textContent = 'Custom GA4 description';
-
-    el.append(bannerOverride, modalOverride, analyticsOverride);
-    document.body.append(el);
-
-    const bannerSlot = el.shadowRoot?.querySelector<HTMLSlotElement>(
-      'slot[name="banner-description"]',
-    );
-    const modalSlot = el.shadowRoot?.querySelector<HTMLSlotElement>(
-      'slot[name="modal-description"]',
-    );
-    const analyticsSlot = el.shadowRoot?.querySelector<HTMLSlotElement>(
-      'slot[name="category-description-analytics"]',
-    );
-    const marketingSlot = el.shadowRoot?.querySelector<HTMLSlotElement>(
-      'slot[name="category-description-marketing"]',
-    );
-
-    expect(bannerSlot?.assignedElements()).toEqual([bannerOverride]);
-    expect(modalSlot?.assignedElements()).toEqual([modalOverride]);
-    expect(analyticsSlot?.assignedElements()).toEqual([analyticsOverride]);
-    expect(marketingSlot?.assignedElements()).toEqual([]);
-    expect(marketingSlot?.querySelector('p')?.textContent).toBeTruthy();
-
+    el.setAttribute('lang', 'ja');
     el.setAttribute('policy-url', '/cookies');
     el.setAttribute('policy-label', 'Cookie ポリシー');
-    const policyLink = el.shadowRoot?.querySelector<HTMLAnchorElement>('#cjar-policy-link');
-    const labelSlot = policyLink?.querySelector<HTMLSlotElement>('slot[name="policy-label"]');
-    expect(labelSlot?.querySelector('span')?.textContent).toBe('Cookie ポリシー');
-    expect(policyLink?.getAttribute('target')).toBe('_blank');
+    el.setAttribute('banner-title', '属性タイトル');
+    el.setAttribute('banner-description', '属性によるバナー説明文');
+    el.setAttribute('accept-label', '許可する');
+    el.setAttribute('reject-label', '拒否する');
 
-    const customPolicyLabel = document.createElement('span');
-    customPolicyLabel.slot = 'policy-label';
-    customPolicyLabel.textContent = '外部送信ポリシー';
-    el.append(customPolicyLabel);
-    expect(labelSlot?.assignedElements()).toEqual([customPolicyLabel]);
+    const jsonConfig = document.createElement('script');
+    jsonConfig.type = 'application/json';
+    jsonConfig.textContent = JSON.stringify({
+      copy: {
+        modalDescription: 'JSON によるモーダル説明文',
+      },
+    });
+    el.append(jsonConfig);
+    document.body.append(el);
+
+    expect(el.shadowRoot?.querySelector('slot')).toBeNull();
+    expect(el.shadowRoot?.querySelector('#cjar-banner-title')?.textContent).toBe('属性タイトル');
+    expect(el.shadowRoot?.querySelector('#cjar-banner-desc')?.textContent).toBe(
+      '属性によるバナー説明文',
+    );
+    expect(el.shadowRoot?.querySelector('#cjar-modal-desc')?.textContent).toBe(
+      'JSON によるモーダル説明文',
+    );
+    expect(el.shadowRoot?.querySelector('[data-action="accept-all"]')?.textContent).toBe(
+      '許可する',
+    );
+    expect(el.shadowRoot?.querySelector('[data-action="reject-all"]')?.textContent).toBe(
+      '拒否する',
+    );
+
+    const policyLink = el.shadowRoot?.querySelector<HTMLAnchorElement>('#cjar-policy-link');
+    expect(policyLink?.querySelector('span')?.textContent).toBe('Cookie ポリシー');
+    expect(policyLink?.getAttribute('target')).toBe('_blank');
   });
 
   it('reserves bottom padding on document.body only when reserve-space is enabled', () => {

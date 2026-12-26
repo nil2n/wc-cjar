@@ -36,21 +36,6 @@ const CJAR_MODAL_RULES = `
     margin: 0;
   }
 
-  .modal-desc ::slotted(*),
-  .category-desc ::slotted(*) {
-    margin: 0;
-    font-size: inherit;
-    line-height: inherit;
-    color: inherit;
-  }
-
-  .modal-desc ::slotted(a),
-  .category-desc ::slotted(a) {
-    color: var(--_cjar-link);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
   [part~='close']:focus-visible {
     outline: 2px solid var(--_cjar-focus);
     outline-offset: 2px;

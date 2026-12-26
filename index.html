@@ -358,7 +358,7 @@
             <p>
               通知バナーのみ（同意 / 拒否 2 ボタン）の
               <code>dist/cjar-banner.iife.js</code>
-              を読み込むだけで自動マウントされます。文言は <code>&lt;slot&gt;</code> や JSON
+              を読み込むだけで自動マウントされます。文言は属性（<code>data-*</code>）や JSON
               <code>copy</code> で上書きできます。
             </p>
             <pre><code>&lt;script
@@ -370,11 +370,16 @@
   data-policy-label="Cookieポリシー"
   data-reserve-space="true"
 &gt;&lt;/script&gt;</code></pre>
-            <pre><code>&lt;!-- 宣言的タグ + 文言カスタマイズ例 --&gt;
+            <pre><code>&lt;!-- 宣言的タグ + 属性・JSON での文言カスタマイズ例 --&gt;
 &lt;script src="/dist/cjar-banner.iife.js"&gt;&lt;/script&gt;
-&lt;cjar-banner lang="ja" policy-version="1.0" policy-url="/cookie-policy" reserve-space="true"&gt;
-  &lt;span slot="policy-label"&gt;Cookieポリシー&lt;/span&gt;
-  &lt;p slot="banner-description"&gt;アクセス解析のために Cookie を使用します。&lt;/p&gt;
+&lt;cjar-banner
+  lang="ja"
+  policy-version="1.0"
+  policy-url="/cookie-policy"
+  policy-label="Cookieポリシー"
+  banner-description="アクセス解析のために Cookie を使用します。"
+  reserve-space="true"
+&gt;
   &lt;script type="application/json"&gt;
     {
       "copy": {

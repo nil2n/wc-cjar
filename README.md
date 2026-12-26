@@ -44,13 +44,18 @@ If you only need a compact Accept / Reject notification banner without the prefe
 ></script>
 ```
 
-Or declaratively (with optional `<slot>` and JSON `copy` overrides for title, description, policy link label, and Accept/Reject button copy):
+Or declaratively (with attributes or JSON `copy` overrides for title, description, policy link label, and Accept/Reject button copy):
 
 ```html
 <script src="/dist/cjar-banner.iife.js"></script>
-<cjar-banner lang="ja" gcm="true" policy-version="1.0" policy-url="/privacy">
-  <span slot="policy-label">Cookieポリシー</span>
-  <p slot="banner-description">アクセス解析のために Cookie を利用します。</p>
+<cjar-banner
+  lang="ja"
+  gcm="true"
+  policy-version="1.0"
+  policy-url="/privacy"
+  policy-label="Cookieポリシー"
+  banner-description="アクセス解析のために Cookie を利用します。"
+>
   <script type="application/json">
     {
       "copy": {
@@ -86,13 +91,18 @@ Place `<cjar-consent>` at the top of `<body>` (for example, right after a skip l
 </cjar-consent>
 ```
 
-You can also override the banner, modal, or per-category descriptions directly in HTML/templates using named `<slot>` elements (built-in copy is used as fallback when omitted):
+You can also override copy and categories via attributes (`banner-title`, `banner-description`, `accept-label`, `reject-label`, `policy-label`) or `<script type="application/json">` (`copy` / `categories`):
 
 ```html
-<cjar-consent lang="ja" policy-url="/privacy">
-  <p slot="banner-description">当サイト独自のバナー説明文です。</p>
-  <p slot="modal-description">当サイト独自の設定モーダル説明文です。</p>
-  <p slot="category-description-analytics">Google Analytics 4 の計測にのみ使用します。</p>
+<cjar-consent lang="ja" policy-url="/privacy" policy-label="Cookieポリシー">
+  <script type="application/json">
+    {
+      "copy": {
+        "bannerDescription": "当サイト独自のバナー説明文です。",
+        "modalDescription": "当サイト独自の設定モーダル説明文です。"
+      }
+    }
+  </script>
 </cjar-consent>
 ```
 
@@ -105,7 +115,11 @@ You can also override the banner, modal, or per-category descriptions directly i
 | `data-lang`               | `<script>`                   | `'ja' \| 'en'`                                               | `'ja'`                                        | Display language                                                                           |
 | `data-policy-version`     | `<script>`                   | string                                                       | `'1.0'`                                       | Policy version (changing triggers re-consent)                                              |
 | `data-policy-url`         | `<script>`                   | `http:` / `https:` / `/` URL                                 | —                                             | Privacy policy link URL                                                                    |
-| `data-policy-label`       | `<script>`                   | string                                                       | `'Privacy policy'` / `'プライバシーポリシー'` | Policy link label (also overridable via `slot="policy-label"`)                             |
+| `data-policy-label`       | `<script>`                   | string                                                       | `'Privacy policy'` / `'プライバシーポリシー'` | Policy link label                                                                          |
+| `data-banner-title`       | `<script>`                   | string                                                       | built-in copy                                 | Banner heading text                                                                        |
+| `data-banner-description` | `<script>`                   | string                                                       | built-in copy                                 | Banner description text                                                                    |
+| `data-accept-label`       | `<script>`                   | string                                                       | built-in copy                                 | Accept button label                                                                        |
+| `data-reject-label`       | `<script>`                   | string                                                       | built-in copy                                 | Reject button label                                                                        |
 | `data-policy-target`      | `<script>`                   | `'_blank' \| '_self'`                                        | `'_blank'`                                    | Policy link target (new tab + icon/SR notice by default)                                   |
 | `data-storage`            | `<script>`                   | `'cookie' \| 'localStorage'`                                 | `'cookie'`                                    | Consent persistence target                                                                 |
 | `data-cookie-name`        | `<script>`                   | string                                                       | `'cjar_consent'`                              | Cookie / storage key name                                                                  |

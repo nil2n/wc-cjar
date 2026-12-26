@@ -82,7 +82,7 @@
           </button>
           <p class="page-subtitle">
             <code>&lt;cjar-consent&gt;</code> / <code>&lt;cjar-banner&gt;</code> の
-            Slots・Methods・Events・属性・設定オプション一覧
+            文言上書き・Methods・Events・属性・設定オプション一覧
           </p>
         </div>
         <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
@@ -106,90 +106,88 @@
       <section aria-labelledby="api-heading">
         <h2 id="api-heading">API / 属性リファレンス</h2>
 
-        <h3>Slots（文言の上書き）</h3>
+        <h3>文言の上書き（属性 / JSON）</h3>
         <p class="page-subtitle" style="margin-bottom: 10px">
-          <code>&lt;cjar-consent&gt;</code> の子要素に名前付き
-          <code>&lt;slot&gt;</code>
-          を渡すと、指定箇所だけ組み込み文言を差し替えられます（省略箇所は既定文言）。コンパクト版
-          <code>&lt;cjar-banner&gt;</code> では <code>banner-description</code> と
-          <code>policy-label</code> を利用できます。
+          文言やカテゴリ説明は、HTML 属性（<code>data-*</code> / 要素属性）または
+          <code>&lt;script type="application/json"&gt;</code>（<code>copy</code> /
+          <code>categories</code>）に統一して上書きできます（省略箇所は既定文言）。
         </p>
         <div class="table-wrapper doc-table" tabindex="0">
-          <table style="--label-1: 'Slot 名'; --label-2: '説明'">
+          <table style="--label-1: '項目'; --label-2: '属性 / JSON キー'; --label-3: '説明'">
             <caption>
-              &lt;cjar-consent&gt; で利用できる名前付き slot
+              &lt;cjar-consent&gt; / &lt;cjar-banner&gt; で利用できる文言上書きキー
             </caption>
             <thead>
               <tr>
-                <th scope="col">Slot 名</th>
+                <th scope="col">項目</th>
+                <th scope="col">属性 / JSON キー</th>
                 <th scope="col">説明</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row"><code>banner-description</code></th>
+                <th scope="row"><code>bannerTitle</code></th>
+                <td><code>banner-title</code> / <code>data-banner-title</code></td>
+                <td>バナーの見出し文言を上書きします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>bannerDescription</code></th>
+                <td><code>banner-description</code> / <code>data-banner-description</code></td>
                 <td>バナー本文の説明文を上書きします。</td>
               </tr>
               <tr>
-                <th scope="row"><code>modal-description</code></th>
-                <td>設定モーダル上部の説明文を上書きします。</td>
+                <th scope="row"><code>policyLinkLabel</code></th>
+                <td><code>policy-label</code> / <code>data-policy-label</code></td>
+                <td>ポリシーリンクのラベルを上書きします。</td>
               </tr>
               <tr>
-                <th scope="row"><code>policy-label</code></th>
+                <th scope="row"><code>acceptAll</code> / <code>rejectAll</code></th>
                 <td>
-                  ポリシーリンクのラベルを上書きします（<code>policy-label</code> 属性より優先）。
+                  <code>accept-label</code> / <code>reject-label</code>（<code>data-*</code> 可）
                 </td>
+                <td>同意・拒否ボタンのラベルを上書きします。</td>
               </tr>
               <tr>
-                <th scope="row"><code>category-description-necessary</code></th>
-                <td>「必須」カテゴリの説明文を上書きします。</td>
+                <th scope="row"><code>modalTitle</code> / <code>modalDescription</code></th>
+                <td>JSON <code>copy</code>（<code>&lt;cjar-consent&gt;</code> のみ）</td>
+                <td>設定モーダルの見出し・説明文を上書きします。</td>
               </tr>
               <tr>
-                <th scope="row"><code>category-description-preferences</code></th>
-                <td>「機能」カテゴリの説明文を上書きします。</td>
-              </tr>
-              <tr>
-                <th scope="row"><code>category-description-analytics</code></th>
-                <td>「分析」カテゴリの説明文を上書きします。</td>
-              </tr>
-              <tr>
-                <th scope="row"><code>category-description-marketing</code></th>
-                <td>「広告」カテゴリの説明文を上書きします。</td>
-              </tr>
-              <tr>
-                <th scope="row"><code>category-description-&lt;id&gt;</code></th>
-                <td>
-                  <code>categories</code> で独自 ID
-                  を定義した場合に、同じ形式で説明文を上書きできます。
-                </td>
+                <th scope="row"><code>categories</code></th>
+                <td>JSON <code>categories</code>（<code>&lt;cjar-consent&gt;</code> のみ）</td>
+                <td>各カテゴリのタイトル・説明文・対象 Cookie 等を定義します。</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <pre
-          style="margin-top: 12px"
-        ><code>&lt;cjar-consent lang="ja" policy-url="/cookie-policy" policy-target="_self"&gt;
-  &lt;span slot="policy-label"&gt;Cookieポリシー&lt;/span&gt;
-  &lt;p slot="banner-description"&gt;独自のバナー説明文に差し替えられます。&lt;/p&gt;
-  &lt;p slot="category-description-necessary"&gt;ログイン維持やセキュリティ確保に不可欠な Cookie です。&lt;/p&gt;
-  &lt;p slot="category-description-analytics"&gt;GA4 等のアクセス解析に使用します。&lt;/p&gt;
+        <pre style="margin-top: 12px"><code>&lt;cjar-consent
+  lang="ja"
+  policy-url="/cookie-policy"
+  policy-target="_self"
+  policy-label="Cookieポリシー"
+  banner-description="独自のバナー説明文に差し替えられます。"
+&gt;
+  &lt;script type="application/json"&gt;
+    {
+      "copy": {
+        "modalDescription": "当サイト独自の設定モーダル説明文です。"
+      }
+    }
+  &lt;/script&gt;
 &lt;/cjar-consent&gt;</code></pre>
         <pre
           style="margin-top: 10px"
         ><code>&lt;!-- コンパクト版（&lt;cjar-banner&gt;）での文言・ボタン上書き例 --&gt;
-&lt;cjar-banner lang="ja" policy-url="/cookie-policy" policy-target="_self"&gt;
-  &lt;span slot="policy-label"&gt;Cookieポリシー&lt;/span&gt;
-  &lt;p slot="banner-description"&gt;アクセス解析のために Cookie を使用します。&lt;/p&gt;
-  &lt;script type="application/json"&gt;
-    {
-      "copy": {
-        "bannerTitle": "Cookie の利用について",
-        "acceptAll": "同意する",
-        "rejectAll": "拒否する"
-      }
-    }
-  &lt;/script&gt;
-&lt;/cjar-banner&gt;</code></pre>
+&lt;cjar-banner
+  lang="ja"
+  policy-url="/cookie-policy"
+  policy-target="_self"
+  policy-label="Cookieポリシー"
+  banner-title="Cookie の利用について"
+  banner-description="アクセス解析のために Cookie を使用します。"
+  accept-label="同意する"
+  reject-label="拒否する"
+&gt;&lt;/cjar-banner&gt;</code></pre>
 
         <h3 style="margin-top: 24px">Methods（<code>window.Cjar</code>）</h3>
         <p class="page-subtitle" style="margin-bottom: 10px">
@@ -444,7 +442,7 @@ document.addEventListener('cjar:reset', () =&gt; {
               </tr>
               <tr>
                 <th scope="row"><code>data-policy-label</code></th>
-                <td>ポリシーリンクの表示ラベル（<code>slot="policy-label"</code> で上書き可）。</td>
+                <td>ポリシーリンクの表示ラベル。</td>
                 <td class="type-cell"><code>string</code></td>
                 <td><code>'プライバシーポリシー'</code></td>
               </tr>
