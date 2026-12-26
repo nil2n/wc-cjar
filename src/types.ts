@@ -173,6 +173,7 @@ export interface CjarConfig {
   palette?: PaletteMode;
   gcm?: boolean | Partial<GcmConfig>;
   observeMutations?: boolean;
+  reserveSpace?: boolean;
   mountTarget?: string | Element;
   categories?: CategoryDefinition[];
   copy?: Partial<LocaleCopy>;
@@ -206,6 +207,7 @@ export interface ResolvedCjarConfig {
   palette: PaletteMode;
   gcm: GcmConfig;
   observeMutations: boolean;
+  reserveSpace: boolean;
   categories: ResolvedCategoryDefinition[];
   copy: LocaleCopy;
 }

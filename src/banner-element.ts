@@ -6,6 +6,7 @@ import {
 } from './bootstrap';
 import { resolveConfig, resolveLocale } from './defaults';
 import { CjarManager } from './manager';
+import { BannerSpaceReserver } from './space-reserver';
 import { CJAR_BANNER_STYLES, getBannerStyleSheet } from './styles-banner';
 import {
   CJAR_EVENTS,
@@ -112,6 +113,7 @@ export class CjarBannerElement extends BaseElement {
   private lastRenderedPalette: PaletteMode | null = null;
   private lastRenderedPosition: BannerPosition | null = null;
   private lastRenderedLang: LocaleCode | null = null;
+  private readonly spaceReserver = new BannerSpaceReserver();
 
   constructor() {
     super();
@@ -155,6 +157,7 @@ export class CjarBannerElement extends BaseElement {
     if (this.manager) {
       this.manager.destroy();
     }
+    this.spaceReserver.destroy();
   }
 
   attributeChangedCallback(name: string): void {
@@ -175,6 +178,8 @@ export class CjarBannerElement extends BaseElement {
       delete this.programmaticConfig.policyLabel;
     } else if (name === 'position') {
       delete this.programmaticConfig.position;
+    } else if (name === 'reserve-space') {
+      delete this.programmaticConfig.reserveSpace;
     }
     const resolved = this.buildResolvedConfig();
     this.manager.updateConfig(resolved, {
@@ -602,6 +607,7 @@ export class CjarBannerElement extends BaseElement {
         }
       }
     }
+    this.spaceReserver.sync(config.reserveSpace, banner, shouldShow);
 
     this.setText(root, '#cjar-banner-title', config.copy.bannerTitle);
     this.setText(root, '#cjar-banner-desc', config.copy.bannerDescription);

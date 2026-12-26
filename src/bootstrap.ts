@@ -28,6 +28,7 @@ export const OBSERVED_ATTRIBUTES = [
   'cookie-days',
   'host-prefix',
   'observe-mutations',
+  'reserve-space',
   'gcm',
   'wait-for-update',
   'position',
@@ -113,6 +114,10 @@ export function readElementAttributeConfig(el: Element): CjarConfig {
   const observeAttr = el.getAttribute('observe-mutations');
   if (observeAttr !== null) {
     config.observeMutations = observeAttr !== 'false';
+  }
+  const reserveAttr = el.getAttribute('reserve-space');
+  if (reserveAttr !== null) {
+    config.reserveSpace = reserveAttr !== 'false';
   }
   const sameSite = el.getAttribute('same-site');
   if (sameSite === 'Lax' || sameSite === 'Strict' || sameSite === 'None') {
@@ -234,6 +239,9 @@ export function readScriptBootstrapConfig(script: HTMLScriptElement | null): Boo
   }
   if (dataset['observeMutations'] !== undefined) {
     config.observeMutations = dataset['observeMutations'] !== 'false';
+  }
+  if (dataset['reserveSpace'] !== undefined) {
+    config.reserveSpace = dataset['reserveSpace'] !== 'false';
   }
   const mountTarget = dataset['mountTarget']?.trim();
   if (mountTarget) {

@@ -197,4 +197,50 @@ describe('CjarBannerElement', () => {
     const slot = el.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="banner-description"]');
     expect(slot?.assignedElements()).toEqual([desc]);
   });
+
+  it('reserves bottom padding on document.body while visible when reserve-space is enabled', () => {
+    document.body.style.paddingBottom = '20px';
+
+    const el = document.createElement(CJAR_BANNER_TAG_NAME) as CjarBannerElement;
+    el.setAttribute('storage', 'localStorage');
+    el.setAttribute('reserve-space', 'true');
+    document.body.append(el);
+
+    const banner = el.shadowRoot?.querySelector<HTMLElement>('[part~="banner"]');
+    expect(banner).not.toBeNull();
+    if (banner) {
+      vi.spyOn(banner, 'getBoundingClientRect').mockReturnValue({
+        top: window.innerHeight - 80,
+        bottom: window.innerHeight,
+        left: 0,
+        right: 1200,
+        width: 1200,
+        height: 80,
+        x: 0,
+        y: window.innerHeight - 80,
+        toJSON: () => ({}),
+      });
+    }
+
+    el.setPosition('bottom');
+    expect(document.body.style.paddingBottom).toBe('100px');
+    expect(document.documentElement.style.getPropertyValue('--cjar-banner-height')).toBe('80px');
+
+    // Accepting hides banner and restores original body padding
+    el.acceptAll();
+    expect(document.body.style.paddingBottom).toBe('20px');
+    expect(document.documentElement.style.getPropertyValue('--cjar-banner-height')).toBe('');
+
+    // Reopening from footer reserves space again, and Escape restores it
+    el.openBanner();
+    expect(document.body.style.paddingBottom).toBe('100px');
+    el.closeBanner('dismiss');
+    expect(document.body.style.paddingBottom).toBe('20px');
+
+    // Disconnecting while open also restores body padding
+    el.openBanner();
+    expect(document.body.style.paddingBottom).toBe('100px');
+    el.remove();
+    expect(document.body.style.paddingBottom).toBe('20px');
+  });
 });

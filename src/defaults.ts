@@ -353,6 +353,7 @@ export function resolveConfig(input?: CjarConfig): ResolvedCjarConfig {
     palette: normalizePalette(input?.palette),
     gcm: resolveGcmConfig(input?.gcm),
     observeMutations: input?.observeMutations ?? false,
+    reserveSpace: Boolean(input?.reserveSpace),
     categories: resolveCategories(input?.categories, lang),
     copy: {
       ...copyDefaults,

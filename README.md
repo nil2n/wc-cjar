@@ -44,11 +44,23 @@ If you only need a compact Accept / Reject notification banner without the prefe
 ></script>
 ```
 
-Or declaratively:
+Or declaratively (with optional `<slot>` and JSON `copy` overrides for title, description, policy link label, and Accept/Reject button copy):
 
 ```html
 <script src="/dist/cjar-banner.iife.js"></script>
-<cjar-banner lang="ja" gcm="true" policy-version="1.0" policy-url="/privacy"></cjar-banner>
+<cjar-banner lang="ja" gcm="true" policy-version="1.0" policy-url="/privacy">
+  <span slot="policy-label">Cookieポリシー</span>
+  <p slot="banner-description">アクセス解析のために Cookie を利用します。</p>
+  <script type="application/json">
+    {
+      "copy": {
+        "bannerTitle": "Cookie の利用について",
+        "acceptAll": "同意する",
+        "rejectAll": "拒否する"
+      }
+    }
+  </script>
+</cjar-banner>
 ```
 
 - **Footer restoration**: Adding `data-cjar-open` to any footer button or link (or calling `window.Cjar.openBanner()`) re-displays the banner without clearing saved consent; pressing `Escape` dismisses a reopened banner without changing consent. `data-cjar-reset` clears consent and re-opens the banner.
@@ -86,35 +98,36 @@ You can also override the banner, modal, or per-category descriptions directly i
 
 ## `data-*` Attributes Reference
 
-| Attribute                 | Target                       | Values                                                       | Default                                       | Description                                                    |
-| :------------------------ | :--------------------------- | :----------------------------------------------------------- | :-------------------------------------------- | :------------------------------------------------------------- |
-| `data-auto-mount`         | `<script>`                   | boolean presence                                             | disabled                                      | Auto-mounts `<cjar-consent>` on load                           |
-| `data-mount-target`       | `<script>`                   | CSS selector                                                 | after leading skip link(s) / `<body>` top     | Target container element for auto-mounted `<cjar-consent>`     |
-| `data-lang`               | `<script>`                   | `'ja' \| 'en'`                                               | `'ja'`                                        | Display language                                               |
-| `data-policy-version`     | `<script>`                   | string                                                       | `'1.0'`                                       | Policy version (changing triggers re-consent)                  |
-| `data-policy-url`         | `<script>`                   | `http:` / `https:` / `/` URL                                 | —                                             | Privacy policy link URL                                        |
-| `data-policy-label`       | `<script>`                   | string                                                       | `'Privacy policy'` / `'プライバシーポリシー'` | Policy link label (also overridable via `slot="policy-label"`) |
-| `data-policy-target`      | `<script>`                   | `'_blank' \| '_self'`                                        | `'_blank'`                                    | Policy link target (new tab + icon/SR notice by default)       |
-| `data-storage`            | `<script>`                   | `'cookie' \| 'localStorage'`                                 | `'cookie'`                                    | Consent persistence target                                     |
-| `data-cookie-name`        | `<script>`                   | string                                                       | `'cjar_consent'`                              | Cookie / storage key name                                      |
-| `data-cookie-domain`      | `<script>`                   | domain string                                                | —                                             | Cookie `Domain` (ignored when `__Host-` is used)               |
-| `data-cookie-days`        | `<script>`                   | positive integer                                             | `180`                                         | Cookie max-age in days                                         |
-| `data-host-prefix`        | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Add `__Host-` prefix on HTTPS origins                          |
-| `data-observe-mutations`  | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Enable `MutationObserver` for dynamically added tags           |
-| `data-position`           | `<script>`                   | `'bottom' \| 'bottom-left' \| 'bottom-right'`                | `'bottom'`                                    | Banner placement                                               |
-| `data-theme`              | `<script>`                   | `'auto' \| 'light' \| 'dark' \| 'light-only' \| 'dark-only'` | `'auto'`                                      | Light/dark color scheme                                        |
-| `data-skin`               | `<script>`                   | `'minimal' \| 'soft' \| 'glass'`                             | `'minimal'`                                   | Geometry skin                                                  |
-| `data-palette`            | `<script>`                   | `'navy' \| 'green' \| 'neutral'`                             | `'navy'`                                      | Color palette preset                                           |
-| `data-gcm`                | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Enable Google Consent Mode v2 (`consent default`)              |
-| `data-wait-for-update`    | `<script>`                   | non-negative int (ms)                                        | `500`                                         | GCM v2 `wait_for_update` timeout                               |
-| `data-gcm-region`         | `<script>`                   | comma-separated regions                                      | —                                             | GCM v2 `region` list (e.g. `JP,EU`)                            |
-| `data-ads-data-redaction` | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Enable GCM v2 `ads_data_redaction`                             |
-| `data-url-passthrough`    | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Enable GCM v2 `url_passthrough`                                |
-| `data-cookie-category`    | `<script>` / `<iframe>`      | category ID (`analytics`, etc.)                              | —                                             | Required consent category before activation                    |
-| `data-cookie-type`        | `<script type="text/plain">` | `'text/javascript' \| 'module'`                              | `'text/javascript'`                           | Executed script `type` once consented                          |
-| `data-cookie-src`         | `<iframe>`                   | `http:` / `https:` / `/` URL                                 | —                                             | Deferred `src` applied once consented                          |
-| `data-cjar-open`          | `<button>` / `<a>`           | boolean presence                                             | —                                             | Opens the preferences modal on click                           |
-| `data-cjar-reset`         | `<button>` / `<a>`           | boolean presence                                             | —                                             | Resets consent and re-opens the banner on click                |
+| Attribute                 | Target                       | Values                                                       | Default                                       | Description                                                                                |
+| :------------------------ | :--------------------------- | :----------------------------------------------------------- | :-------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| `data-auto-mount`         | `<script>`                   | boolean presence                                             | disabled                                      | Auto-mounts `<cjar-consent>` on load                                                       |
+| `data-mount-target`       | `<script>`                   | CSS selector                                                 | after leading skip link(s) / `<body>` top     | Target container element for auto-mounted `<cjar-consent>`                                 |
+| `data-lang`               | `<script>`                   | `'ja' \| 'en'`                                               | `'ja'`                                        | Display language                                                                           |
+| `data-policy-version`     | `<script>`                   | string                                                       | `'1.0'`                                       | Policy version (changing triggers re-consent)                                              |
+| `data-policy-url`         | `<script>`                   | `http:` / `https:` / `/` URL                                 | —                                             | Privacy policy link URL                                                                    |
+| `data-policy-label`       | `<script>`                   | string                                                       | `'Privacy policy'` / `'プライバシーポリシー'` | Policy link label (also overridable via `slot="policy-label"`)                             |
+| `data-policy-target`      | `<script>`                   | `'_blank' \| '_self'`                                        | `'_blank'`                                    | Policy link target (new tab + icon/SR notice by default)                                   |
+| `data-storage`            | `<script>`                   | `'cookie' \| 'localStorage'`                                 | `'cookie'`                                    | Consent persistence target                                                                 |
+| `data-cookie-name`        | `<script>`                   | string                                                       | `'cjar_consent'`                              | Cookie / storage key name                                                                  |
+| `data-cookie-domain`      | `<script>`                   | domain string                                                | —                                             | Cookie `Domain` (ignored when `__Host-` is used)                                           |
+| `data-cookie-days`        | `<script>`                   | positive integer                                             | `180`                                         | Cookie max-age in days                                                                     |
+| `data-host-prefix`        | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Add `__Host-` prefix on HTTPS origins                                                      |
+| `data-observe-mutations`  | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Enable `MutationObserver` for dynamically added tags                                       |
+| `data-reserve-space`      | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Add bottom padding to `document.body` (and `--cjar-banner-height`) while banner is visible |
+| `data-position`           | `<script>`                   | `'bottom' \| 'bottom-left' \| 'bottom-right'`                | `'bottom'`                                    | Banner placement                                                                           |
+| `data-theme`              | `<script>`                   | `'auto' \| 'light' \| 'dark' \| 'light-only' \| 'dark-only'` | `'auto'`                                      | Light/dark color scheme                                                                    |
+| `data-skin`               | `<script>`                   | `'minimal' \| 'soft' \| 'glass'`                             | `'minimal'`                                   | Geometry skin                                                                              |
+| `data-palette`            | `<script>`                   | `'navy' \| 'green' \| 'neutral'`                             | `'navy'`                                      | Color palette preset                                                                       |
+| `data-gcm`                | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Enable Google Consent Mode v2 (`consent default`)                                          |
+| `data-wait-for-update`    | `<script>`                   | non-negative int (ms)                                        | `500`                                         | GCM v2 `wait_for_update` timeout                                                           |
+| `data-gcm-region`         | `<script>`                   | comma-separated regions                                      | —                                             | GCM v2 `region` list (e.g. `JP,EU`)                                                        |
+| `data-ads-data-redaction` | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Enable GCM v2 `ads_data_redaction`                                                         |
+| `data-url-passthrough`    | `<script>`                   | `'true' \| 'false'`                                          | `'false'`                                     | Enable GCM v2 `url_passthrough`                                                            |
+| `data-cookie-category`    | `<script>` / `<iframe>`      | category ID (`analytics`, etc.)                              | —                                             | Required consent category before activation                                                |
+| `data-cookie-type`        | `<script type="text/plain">` | `'text/javascript' \| 'module'`                              | `'text/javascript'`                           | Executed script `type` once consented                                                      |
+| `data-cookie-src`         | `<iframe>`                   | `http:` / `https:` / `/` URL                                 | —                                             | Deferred `src` applied once consented                                                      |
+| `data-cjar-open`          | `<button>` / `<a>`           | boolean presence                                             | —                                             | Opens the preferences modal on click                                                       |
+| `data-cjar-reset`         | `<button>` / `<a>`           | boolean presence                                             | —                                             | Resets consent and re-opens the banner on click                                            |
 
 ## Deferred Scripts & Iframes
 

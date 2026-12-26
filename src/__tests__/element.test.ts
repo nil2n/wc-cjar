@@ -417,4 +417,40 @@ describe('CjarElement', () => {
     el.append(customPolicyLabel);
     expect(labelSlot?.assignedElements()).toEqual([customPolicyLabel]);
   });
+
+  it('reserves bottom padding on document.body only when reserve-space is enabled', () => {
+    document.body.style.paddingBottom = '12px';
+
+    const el = document.createElement(CJAR_TAG_NAME) as CjarElement;
+    el.setAttribute('storage', 'localStorage');
+    document.body.append(el);
+
+    const banner = el.shadowRoot?.querySelector<HTMLElement>('[part~="banner"]');
+    if (banner) {
+      vi.spyOn(banner, 'getBoundingClientRect').mockReturnValue({
+        top: window.innerHeight - 90,
+        bottom: window.innerHeight,
+        left: 0,
+        right: 1200,
+        width: 1200,
+        height: 90,
+        x: 0,
+        y: window.innerHeight - 90,
+        toJSON: () => ({}),
+      });
+    }
+
+    // Disabled by default: body padding remains untouched
+    expect(document.body.style.paddingBottom).toBe('12px');
+
+    // Enabling reserve-space reserves banner height + original padding
+    el.setAttribute('reserve-space', 'true');
+    expect(document.body.style.paddingBottom).toBe('102px');
+    expect(document.documentElement.style.getPropertyValue('--cjar-banner-height')).toBe('90px');
+
+    // Accepting restores original padding
+    el.acceptAll();
+    expect(document.body.style.paddingBottom).toBe('12px');
+    expect(document.documentElement.style.getPropertyValue('--cjar-banner-height')).toBe('');
+  });
 });

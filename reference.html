@@ -63,7 +63,8 @@
             v0.0.1
           </button>
           <p class="page-subtitle">
-            <code>&lt;cjar-consent&gt;</code> の Slots・Methods・Events・属性・設定オプション一覧
+            <code>&lt;cjar-consent&gt;</code> / <code>&lt;cjar-banner&gt;</code> の
+            Slots・Methods・Events・属性・設定オプション一覧
           </p>
         </div>
         <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
@@ -92,7 +93,9 @@
         <p class="page-subtitle" style="margin-bottom: 10px">
           <code>&lt;cjar-consent&gt;</code> の子要素に名前付き
           <code>&lt;slot&gt;</code>
-          を渡すと、指定箇所だけ組み込み文言を差し替えられます（省略箇所は既定文言）。
+          を渡すと、指定箇所だけ組み込み文言を差し替えられます（省略箇所は既定文言）。コンパクト版
+          <code>&lt;cjar-banner&gt;</code> では <code>banner-description</code> と
+          <code>policy-label</code> を利用できます。
         </p>
         <div class="table-wrapper doc-table" tabindex="0">
           <table style="--label-1: 'Slot 名'; --label-2: '説明'">
@@ -154,6 +157,22 @@
   &lt;p slot="category-description-necessary"&gt;ログイン維持やセキュリティ確保に不可欠な Cookie です。&lt;/p&gt;
   &lt;p slot="category-description-analytics"&gt;GA4 等のアクセス解析に使用します。&lt;/p&gt;
 &lt;/cjar-consent&gt;</code></pre>
+        <pre
+          style="margin-top: 10px"
+        ><code>&lt;!-- コンパクト版（&lt;cjar-banner&gt;）での文言・ボタン上書き例 --&gt;
+&lt;cjar-banner lang="ja" policy-url="/cookie-policy" policy-target="_self"&gt;
+  &lt;span slot="policy-label"&gt;Cookieポリシー&lt;/span&gt;
+  &lt;p slot="banner-description"&gt;アクセス解析のために Cookie を使用します。&lt;/p&gt;
+  &lt;script type="application/json"&gt;
+    {
+      "copy": {
+        "bannerTitle": "Cookie の利用について",
+        "acceptAll": "同意する",
+        "rejectAll": "拒否する"
+      }
+    }
+  &lt;/script&gt;
+&lt;/cjar-banner&gt;</code></pre>
 
         <h3 style="margin-top: 24px">Methods（<code>window.Cjar</code>）</h3>
         <p class="page-subtitle" style="margin-bottom: 10px">
@@ -188,6 +207,13 @@
                   <code>openPreferences()</code> / <code>closePreferences()</code>
                 </th>
                 <td>詳細設定モーダル（<code>&lt;dialog&gt;</code>）を開閉します。</td>
+                <td class="type-cell"><code>() =&gt; void</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>openBanner()</code> / <code>closeBanner()</code></th>
+                <td>
+                  コンパクト版（<code>&lt;cjar-banner&gt;</code>）で保存済み同意を保持したまま通知バナーを再表示／閉じます。
+                </td>
                 <td class="type-cell"><code>() =&gt; void</code></td>
               </tr>
               <tr>
@@ -438,6 +464,15 @@ document.addEventListener('cjar:reset', () =&gt; {
               <tr>
                 <th scope="row"><code>data-host-prefix</code></th>
                 <td>HTTPS 環境で <code>__Host-</code> 接頭辞を付与します。</td>
+                <td class="type-cell"><code>'true' | 'false'</code></td>
+                <td><code>'false'</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-reserve-space</code></th>
+                <td>
+                  バナー表示中、<code>document.body</code> 下部にバナー高さ分の余白を追加し
+                  <code>--cjar-banner-height</code> を設定します（非表示・同意後に自動復元）。
+                </td>
                 <td class="type-cell"><code>'true' | 'false'</code></td>
                 <td><code>'false'</code></td>
               </tr>

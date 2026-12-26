@@ -117,6 +117,70 @@
           <code>Cjar.closeBanner()</code>）で同意を変えずに閉じられます。
         </p>
       </section>
+
+      <section aria-labelledby="banner-config-heading">
+        <h2 id="banner-config-heading">導入方法・文言カスタマイズ（&lt;cjar-banner&gt;）</h2>
+
+        <h3>1. &lt;script&gt; タグ 1 行での導入（自動マウント）</h3>
+        <p class="page-subtitle" style="margin-bottom: 8px">
+          <code>dist/cjar-banner.iife.js</code> を読み込むだけで、通知バナー（同意 / 拒否の 2
+          ボタン）を自動挿入できます。ポリシーリンクの文言は
+          <code>data-policy-label</code> で変更できます。
+        </p>
+        <pre><code>&lt;script
+  src="/dist/cjar-banner.iife.js"
+  data-auto-mount
+  data-lang="ja"
+  data-policy-version="1.0"
+  data-policy-url="/cookie-policy"
+  data-policy-label="Cookieポリシー"
+  data-reserve-space="true"
+&gt;&lt;/script&gt;</code></pre>
+        <p class="page-subtitle" style="margin-top: 8px">
+          ※ バナーが画面下部コンテンツに被らないようにしたい場合は
+          <code>data-reserve-space="true"</code>（または
+          <code>&lt;cjar-banner reserve-space="true"&gt;</code>）を指定すると、バナー表示中のみ
+          <code>body</code> 下部へバナー高さ分の余白が自動追加されます。
+        </p>
+
+        <h3 style="margin-top: 18px">2. 名前付き &lt;slot&gt; による本文・リンク名の差し替え</h3>
+        <p class="page-subtitle" style="margin-bottom: 8px">
+          宣言的タグ <code>&lt;cjar-banner&gt;</code> の子要素に
+          <code>slot="banner-description"</code> と
+          <code>slot="policy-label"</code> を渡すと、バナー本文とポリシーリンク名だけを HTML
+          側で上書きできます。
+        </p>
+        <pre><code>&lt;script src="/dist/cjar-banner.iife.js"&gt;&lt;/script&gt;
+
+&lt;cjar-banner lang="ja" policy-version="1.0" policy-url="/cookie-policy" policy-target="_self"&gt;
+  &lt;p slot="banner-description"&gt;当サイトでは利便性向上とアクセス解析のため Cookie を使用します。&lt;/p&gt;
+  &lt;span slot="policy-label"&gt;Cookieポリシーを見る&lt;/span&gt;
+&lt;/cjar-banner&gt;</code></pre>
+
+        <h3 style="margin-top: 18px">3. JSON 設定（copy）による見出し・ボタン文言のカスタマイズ</h3>
+        <p class="page-subtitle" style="margin-bottom: 8px">
+          見出し（<code>bannerTitle</code>）・説明文（<code>bannerDescription</code>）・ボタン文言（<code
+            >acceptAll</code
+          >
+          / <code>rejectAll</code>）・リンク名（<code>policyLinkLabel</code>）は
+          <code>&lt;script type="application/json"&gt;</code>
+          でまとめて上書きできます（自動マウント時は
+          <code>Cjar.init({ copy: { ... } })</code> でも同様に指定可能です）。
+        </p>
+        <pre><code>&lt;cjar-banner lang="ja" policy-version="1.0" policy-url="/cookie-policy"&gt;
+  &lt;script type="application/json"&gt;
+    {
+      "copy": {
+        "bannerTitle": "Cookie の利用について",
+        "bannerDescription": "アクセス解析のために Cookie を利用します。広告配信には使用しません。",
+        "policyLinkLabel": "Cookieポリシー",
+        "acceptAll": "同意する",
+        "rejectAll": "拒否する"
+      }
+    }
+  &lt;/script&gt;
+&lt;/cjar-banner&gt;</code></pre>
+      </section>
     </main>
 
     <footer class="page-footer">
