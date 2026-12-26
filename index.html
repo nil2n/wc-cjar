@@ -214,7 +214,9 @@
             <p class="summary-value" id="sample-consent">確認中...</p>
           </div>
           <div class="summary-card">
-            <p class="summary-label">カテゴリ許可</p>
+            <p class="summary-label" data-full-label="カテゴリ許可" data-compact-label="同意制御">
+              カテゴリ許可
+            </p>
             <div class="cat-pills" id="sample-categories"></div>
           </div>
           <div class="summary-card">
@@ -392,7 +394,7 @@
 &lt;/cjar-banner&gt;</code></pre>
           </article>
 
-          <article class="guide-card">
+          <article class="guide-card" data-edition-only="full">
             <h3>2. 同意後に実行するタグを type="text/plain" にする</h3>
             <p>
               外部スクリプトや埋め込み iframe
@@ -407,12 +409,40 @@
 &gt;&lt;/iframe&gt;</code></pre>
           </article>
 
-          <article class="guide-card">
+          <article class="guide-card" data-edition-only="compact">
+            <h3>2. 同意後に実行するタグを type="text/plain" にする（一括許可）</h3>
+            <p>
+              コンパクト版（<code>&lt;cjar-banner&gt;</code>）はカテゴリ別の細分化を行わず、「同意する
+              /
+              拒否する」の一括選択で必須以外のタグをまとめて制御します（アクセス解析や外部埋め込みには
+              <code>analytics</code> 等のカテゴリを指定してください）。
+            </p>
+            <pre><code>&lt;script type="text/plain" data-cookie-category="analytics" async src="https://example.com/analytics.js"&gt;&lt;/script&gt;
+
+&lt;iframe
+  title="Embedded media"
+  data-cookie-category="analytics"
+  data-cookie-src="https://example.com/embed"
+&gt;&lt;/iframe&gt;</code></pre>
+          </article>
+
+          <article class="guide-card" data-edition-only="full">
             <h3>3. Footer 等に再設定・リセットボタンを置く（JS 不要）</h3>
             <p>
               任意のボタンやリンクに属性を付けるだけで、設定モーダルの再表示や同意のリセットが行えます。
             </p>
             <pre><code>&lt;button type="button" data-cjar-open&gt;Cookie設定を変更&lt;/button&gt;
+&lt;button type="button" data-cjar-reset&gt;同意をリセット&lt;/button&gt;</code></pre>
+          </article>
+
+          <article class="guide-card" data-edition-only="compact">
+            <h3>3. Footer 等にバナー再表示・リセットボタンを置く（JS 不要）</h3>
+            <p>
+              <code>data-cjar-open</code>
+              を付けたボタンから、保存済みの同意を保持したまま通知バナーを再表示できます（再表示中は
+              <code>Escape</code> キーで変更せずに閉じられます）。
+            </p>
+            <pre><code>&lt;button type="button" data-cjar-open&gt;Cookie設定を変更（バナー再表示）&lt;/button&gt;
 &lt;button type="button" data-cjar-reset&gt;同意をリセット&lt;/button&gt;</code></pre>
           </article>
         </div>
@@ -534,14 +564,20 @@
 
     <script type="module" src="/demo/page-theme.js"></script>
     <script type="module">
-      const LABELS = [
+      const FULL_LABELS = [
         ['necessary', '必須'],
         ['preferences', '機能'],
         ['analytics', '分析'],
         ['marketing', '広告'],
       ];
+      const COMPACT_LABELS = [
+        ['necessary', '必須'],
+        ['analytics', '任意（一括）'],
+      ];
 
       function refreshSample() {
+        const isCompact = document.documentElement.dataset.cjarEdition === 'compact';
+        const labels = isCompact ? COMPACT_LABELS : FULL_LABELS;
         const gate = document.querySelector('cjar-consent, cjar-banner');
         const consent = gate?.getConsent() ?? null;
         const statusEl = document.getElementById('sample-consent');
@@ -551,7 +587,7 @@
         const catEl = document.getElementById('sample-categories');
         if (catEl) {
           catEl.replaceChildren();
-          for (const [id, label] of LABELS) {
+          for (const [id, label] of labels) {
             const on = id === 'necessary' ? true : Boolean(consent?.categories?.[id]);
             const span = document.createElement('span');
             span.className = 'cat-item';

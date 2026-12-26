@@ -1,8 +1,13 @@
-const CATEGORY_LABELS = [
+const FULL_CATEGORY_LABELS = [
   ['necessary', '必須'],
   ['preferences', '機能'],
   ['analytics', '分析'],
   ['marketing', '広告'],
+];
+
+const COMPACT_CATEGORY_LABELS = [
+  ['necessary', '必須'],
+  ['analytics', '任意（一括）'],
 ];
 
 const ALL_TEST_COOKIES = ['_ga', '_ga_DEMO', '_gid', '_fbp', '_gcl_au', 'session_demo'];
@@ -62,8 +67,12 @@ function renderSummary(consent, cookies) {
 
   const catEl = document.getElementById('summary-categories');
   if (catEl) {
+    const labels =
+      document.documentElement.dataset.cjarEdition === 'compact'
+        ? COMPACT_CATEGORY_LABELS
+        : FULL_CATEGORY_LABELS;
     catEl.replaceChildren();
-    for (const [id, label] of CATEGORY_LABELS) {
+    for (const [id, label] of labels) {
       const enabled = id === 'necessary' ? true : Boolean(consent?.categories?.[id]);
       const span = document.createElement('span');
       span.className = 'cat-item';

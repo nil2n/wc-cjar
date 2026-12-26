@@ -31,17 +31,30 @@ _(Privacy policy links default to `target="_blank"` with `rel="noopener noreferr
 
 ## Compact Banner (`<cjar-banner>`)
 
-If you only need a compact Accept / Reject notification banner without the preferences modal or per-category switches, use the dedicated `<cjar-banner>` entry point (`dist/cjar-banner.iife.js` / `@nil2n/cjar/banner`):
+If you only need a compact Accept / Reject notification banner without the 4-category preferences modal, use `<cjar-banner>` (`dist/cjar-banner.iife.js` / `@nil2n/cjar/banner`). Instead of per-category toggles, `<cjar-banner>` uses a single **all-or-nothing** consent decision (Strictly Necessary always active; all optional tags gated together on Accept / Reject):
 
 ```html
+<!-- 1. Mount the compact banner -->
 <script
   src="/dist/cjar-banner.iife.js"
   data-auto-mount
-  data-gcm="true"
   data-lang="ja"
   data-policy-version="1.0"
-  data-policy-url="/privacy"
+  data-policy-url="/cookie-policy"
+  data-reserve-space="true"
 ></script>
+
+<!-- 2. Gate optional tags (e.g., analytics / embeds) -->
+<script
+  type="text/plain"
+  data-cookie-category="analytics"
+  async
+  src="https://example.com/analytics.js"
+></script>
+
+<!-- 3. Reopen banner or reset consent from footer -->
+<button type="button" data-cjar-open>Cookie設定を変更（バナー再表示）</button>
+<button type="button" data-cjar-reset>同意をリセット</button>
 ```
 
 Or declaratively (with attributes or JSON `messages` overrides for title, description, policy link label, and Accept/Reject button labels):
@@ -50,11 +63,11 @@ Or declaratively (with attributes or JSON `messages` overrides for title, descri
 <script src="/dist/cjar-banner.iife.js"></script>
 <cjar-banner
   lang="ja"
-  gcm="true"
   policy-version="1.0"
-  policy-url="/privacy"
+  policy-url="/cookie-policy"
   policy-label="Cookieポリシー"
   banner-description="アクセス解析のために Cookie を利用します。"
+  reserve-space="true"
 >
   <script type="application/json">
     {
@@ -68,6 +81,7 @@ Or declaratively (with attributes or JSON `messages` overrides for title, descri
 </cjar-banner>
 ```
 
+- **All-or-nothing consent**: Clicking Accept grants all optional categories together; clicking Reject denies all optional categories.
 - **Footer restoration**: Adding `data-cjar-open` to any footer button or link (or calling `window.Cjar.openBanner()`) re-displays the banner without clearing saved consent; pressing `Escape` dismisses a reopened banner without changing consent. `data-cjar-reset` clears consent and re-opens the banner.
 - **Storage compatibility**: `<cjar-banner>` uses the exact same `cjar_consent` record format, Google Consent Mode v2 signals, and deferred script/iframe gating as `<cjar-consent>`.
 
