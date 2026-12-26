@@ -1,4 +1,4 @@
-# Cookie ポリシー（フル版・広告含む：実用サンプルテンプレート）
+# Cookie ポリシー（通常版・広告含む：実用サンプルテンプレート）
 
 > [!NOTE]
 > コンパクト版（`<cjar-banner>`・広告 Cookie なし）向けのサンプルは [`docs/cookie-policy-compact-sample.ja.md`](./cookie-policy-compact-sample.ja.md) を参照してください。

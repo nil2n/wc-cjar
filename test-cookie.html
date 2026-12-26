@@ -15,15 +15,33 @@
     </script>
     <title>cjar — GCM v2 モードテスト</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script
-      src="./dist/cjar.iife.js"
-      data-auto-mount
-      data-gcm="true"
-      data-observe-mutations="true"
-      data-lang="ja"
-      data-policy-version="1.0"
-      data-policy-url="#privacy"
-    ></script>
+    <script>
+      (function () {
+        var edition = 'full';
+        try {
+          var q = new URLSearchParams(location.search).get('edition');
+          if (q === 'compact' || q === 'full') {
+            localStorage.setItem('cjar_demo_edition_v1', q);
+          }
+          if (localStorage.getItem('cjar_demo_edition_v1') === 'compact') {
+            edition = 'compact';
+          }
+        } catch {}
+        document.documentElement.dataset.cjarEdition = edition;
+        var s = document.createElement('script');
+        s.async = false;
+        s.src = edition === 'compact' ? './dist/cjar-banner.iife.js' : './dist/cjar.iife.js';
+        s.dataset.autoMount = '';
+        s.dataset.gcm = 'true';
+        s.dataset.observeMutations = 'true';
+        s.dataset.lang = 'ja';
+        s.dataset.policyVersion = '1.0';
+        s.dataset.policyUrl =
+          edition === 'compact' ? './policy-sample-compact.html' : './policy-sample.html';
+        s.dataset.policyTarget = '_self';
+        document.head.appendChild(s);
+      })();
+    </script>
     <link rel="stylesheet" href="/demo/test-shared.css" />
   </head>
   <body data-test-mode="gcm">
@@ -80,7 +98,6 @@
         <a href="./reference.html">設定 / API リファレンス</a>
         <a href="./test-standard.html">標準モードテスト</a>
         <a href="./test-cookie.html" aria-current="page">GCM v2 テスト</a>
-        <a href="./test-banner.html">コンパクト版テスト</a>
       </nav>
     </header>
 

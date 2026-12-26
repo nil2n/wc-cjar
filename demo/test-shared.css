@@ -249,6 +249,19 @@ main[tabindex='-1']:focus {
   display: none;
 }
 
+.page-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+:root[data-cjar-edition='compact'] [data-edition-only='full'],
+:root:not([data-cjar-edition='compact']) [data-edition-only='compact'] {
+  display: none !important;
+}
+
 .page-theme-switch,
 .segmented-switch {
   display: inline-flex;

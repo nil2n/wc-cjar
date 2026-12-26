@@ -213,7 +213,7 @@ function initHarness() {
   const execLogEl = document.getElementById('exec-log');
 
   const refresh = () => {
-    const gate = document.querySelector('cjar-consent');
+    const gate = document.querySelector('cjar-consent, cjar-banner');
     const consent = gate?.getConsent() ?? null;
     const cookies = parseCookies();
 

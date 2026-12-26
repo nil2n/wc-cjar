@@ -2,6 +2,7 @@ import { APP_VERSION, CATEGORY_LABELS, CATEGORY_ORDER, CHANGELOG } from './chang
 
 const STORAGE_KEY = 'color-scheme';
 const CJAR_PREFS_KEY = 'cjar_demo_prefs_v1';
+const EDITION_KEY = 'cjar_demo_edition_v1';
 let isApplyingCjarPrefs = false;
 
 function readStoredCjarPrefs() {
@@ -273,7 +274,92 @@ function syncButtons(mode, darkQuery) {
   }
 }
 
+function getActiveEdition() {
+  return document.documentElement.dataset.cjarEdition === 'compact' ? 'compact' : 'full';
+}
+
+function initEditionSwitch() {
+  const themeSwitch = document.querySelector('.page-theme-switch');
+  const active = getActiveEdition();
+
+  for (const el of document.querySelectorAll('[data-full-label][data-compact-label]')) {
+    const label = active === 'compact' ? el.dataset.compactLabel : el.dataset.fullLabel;
+    if (label) {
+      el.textContent = label;
+    }
+  }
+
+  if (!themeSwitch || !themeSwitch.parentElement) {
+    return;
+  }
+
+  let controls = themeSwitch.closest('.page-header-controls');
+  if (!controls) {
+    controls = document.createElement('div');
+    controls.className = 'page-header-controls';
+    themeSwitch.parentElement.insertBefore(controls, themeSwitch);
+    controls.append(themeSwitch);
+  }
+
+  if (controls.querySelector('[data-edition-switch]')) {
+    return;
+  }
+
+  const group = document.createElement('div');
+  group.className = 'segmented-switch';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'エディション切り替え');
+  group.dataset.editionSwitch = 'true';
+
+  const items = [
+    ['full', '通常版'],
+    ['compact', 'コンパクト版'],
+  ];
+
+  for (const [edition, label] of items) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.editionChoice = edition;
+    const isActive = edition === active;
+    if (isActive) {
+      btn.className = 'primary';
+    }
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      if (edition === active) {
+        return;
+      }
+      try {
+        localStorage.setItem(EDITION_KEY, edition);
+      } catch {
+        // Ignore storage errors.
+      }
+      const path = location.pathname;
+      if (edition === 'compact' && path.endsWith('/policy-sample.html')) {
+        location.href = './policy-sample-compact.html';
+        return;
+      }
+      if (edition === 'full' && path.endsWith('/policy-sample-compact.html')) {
+        location.href = './policy-sample.html';
+        return;
+      }
+      const url = new URL(location.href);
+      url.searchParams.delete('edition');
+      if (url.toString() !== location.href) {
+        location.href = url.toString();
+      } else {
+        location.reload();
+      }
+    });
+    group.append(btn);
+  }
+
+  controls.prepend(group);
+}
+
 function initPageTheme() {
+  initEditionSwitch();
   const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
   const render = () => {

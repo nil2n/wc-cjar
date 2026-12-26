@@ -117,12 +117,34 @@
         color: var(--muted);
       }
     </style>
+    <script>
+      try {
+        const params = new URLSearchParams(location.search);
+        const q = params.get('edition');
+        if (q === 'compact' || q === 'full') {
+          localStorage.setItem('cjar_demo_edition_v1', q);
+        }
+        const savedEdition = localStorage.getItem('cjar_demo_edition_v1');
+        document.documentElement.dataset.cjarEdition =
+          savedEdition === 'compact' ? 'compact' : 'full';
+      } catch {
+        document.documentElement.dataset.cjarEdition = 'full';
+      }
+    </script>
     <script type="module" src="/demo/event-toast.js"></script>
-    <script type="module" src="/src/index.ts"></script>
+    <script type="module">
+      const isCompact = document.documentElement.dataset.cjarEdition === 'compact';
+      const mod = isCompact ? await import('/src/banner.ts') : await import('/src/index.ts');
+      mod.init({
+        lang: 'ja',
+        policyVersion: '1.0',
+        policyUrl: isCompact ? './policy-sample-compact.html' : './policy-sample.html',
+        policyTarget: '_self',
+      });
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
-    <cjar-consent lang="ja" policy-version="1.0" policy-url="#privacy"></cjar-consent>
     <header class="page-header">
       <div class="page-header-top">
         <div>
@@ -159,9 +181,14 @@
           >
             v0.0.1
           </button>
-          <p class="page-subtitle">
+          <p class="page-subtitle" data-edition-only="full">
             ゼロ依存の独立 Web
             Component（<code>&lt;cjar-consent&gt;</code>）によるフロントエンド完結型 Cookie 同意管理
+          </p>
+          <p class="page-subtitle" data-edition-only="compact">
+            ゼロ依存の独立 Web
+            Component（<code>&lt;cjar-banner&gt;</code>）による通知バナーのみのコンパクト版（同意 /
+            拒否 2 ボタン）
           </p>
         </div>
         <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
@@ -175,7 +202,6 @@
         <a href="./reference.html">設定 / API リファレンス</a>
         <a href="./test-standard.html">標準モードテスト</a>
         <a href="./test-cookie.html">GCM v2 テスト</a>
-        <a href="./test-banner.html">コンパクト版テスト</a>
       </nav>
     </header>
 
@@ -198,7 +224,15 @@
         </div>
         <div class="action-toolbar">
           <div class="toolbar-group">
-            <button type="button" class="primary" data-cjar-open>設定モーダルを開く</button>
+            <button
+              type="button"
+              class="primary"
+              data-cjar-open
+              data-full-label="設定モーダルを開く"
+              data-compact-label="通知バナーを再表示"
+            >
+              設定モーダルを開く
+            </button>
             <button type="button" data-cjar-reset>同意をリセット</button>
           </div>
           <div class="toolbar-group">
@@ -294,7 +328,7 @@
       <section aria-labelledby="guide-heading">
         <h2 id="guide-heading">導入方法（3 ステップ）</h2>
         <div class="guide-steps">
-          <article class="guide-card">
+          <article class="guide-card" data-edition-only="full">
             <h3>1. &lt;head&gt; に &lt;script&gt; タグを 1 つ追加</h3>
             <p>
               単一ファイル（<code>dist/cjar.iife.js</code>）を読み込むだけで自動マウントされます。Google
@@ -317,19 +351,40 @@
   data-policy-version="1.0"
   data-policy-url="/privacy"
 &gt;&lt;/script&gt;</code></pre>
-            <pre><code>&lt;!-- コンパクト版（&lt;cjar-banner&gt;：通知バナーのみ・同意/拒否 2 ボタン） --&gt;
-&lt;script
+          </article>
+
+          <article class="guide-card" data-edition-only="compact">
+            <h3>1. &lt;head&gt; にコンパクト版 &lt;script&gt; タグを 1 つ追加</h3>
+            <p>
+              通知バナーのみ（同意 / 拒否 2 ボタン）の
+              <code>dist/cjar-banner.iife.js</code>
+              を読み込むだけで自動マウントされます。文言は <code>&lt;slot&gt;</code> や JSON
+              <code>copy</code> で上書きできます。
+            </p>
+            <pre><code>&lt;script
   src="/dist/cjar-banner.iife.js"
   data-auto-mount
   data-lang="ja"
   data-policy-version="1.0"
   data-policy-url="/cookie-policy"
   data-policy-label="Cookieポリシー"
+  data-reserve-space="true"
 &gt;&lt;/script&gt;</code></pre>
-            <p style="margin-top: 8px">
-              コンパクト版の文言カスタマイズ（<code>slot</code> や JSON <code>copy</code> 上書き）は
-              <a href="./test-banner.html">コンパクト版テスト</a> をご参照ください。
-            </p>
+            <pre><code>&lt;!-- 宣言的タグ + 文言カスタマイズ例 --&gt;
+&lt;script src="/dist/cjar-banner.iife.js"&gt;&lt;/script&gt;
+&lt;cjar-banner lang="ja" policy-version="1.0" policy-url="/cookie-policy" reserve-space="true"&gt;
+  &lt;span slot="policy-label"&gt;Cookieポリシー&lt;/span&gt;
+  &lt;p slot="banner-description"&gt;アクセス解析のために Cookie を使用します。&lt;/p&gt;
+  &lt;script type="application/json"&gt;
+    {
+      "copy": {
+        "bannerTitle": "Cookie の利用について",
+        "acceptAll": "同意する",
+        "rejectAll": "拒否する"
+      }
+    }
+  &lt;/script&gt;
+&lt;/cjar-banner&gt;</code></pre>
           </article>
 
           <article class="guide-card">
@@ -422,7 +477,7 @@
             </p>
             <p style="margin: 8px 0 0; font-size: 0.875rem">
               記載構成のたたき台として
-              <a href="./policy-sample.html">フル版・広告含むサンプル</a> /
+              <a href="./policy-sample.html">通常版・広告含むサンプル</a> /
               <a href="./policy-sample-compact.html">コンパクト版・通知バナーのみサンプル</a
               >（Markdown 版: <code>docs/cookie-policy-sample.*.md</code> /
               <code>docs/cookie-policy-compact-sample.*.md</code
@@ -453,19 +508,20 @@
               window.dataLayer への consent default / update 送信と 7 シグナル更新を確認します。
             </span>
           </a>
-          <a class="test-link-card" href="./test-banner.html">
-            <span class="test-link-title">コンパクト版テスト（&lt;cjar-banner&gt;）</span>
-            <span class="test-link-desc">
-              同意 / 拒否 2 ボタン構成・フッターからのバナー再表示・Escape 閉じを確認します。
-            </span>
-          </a>
         </div>
       </section>
     </main>
 
     <footer class="page-footer">
       <div class="controls">
-        <button type="button" data-cjar-open>Cookie設定を変更</button>
+        <button
+          type="button"
+          data-cjar-open
+          data-full-label="Cookie設定を変更"
+          data-compact-label="Cookie設定を変更（バナー再表示）"
+        >
+          Cookie設定を変更
+        </button>
         <button type="button" data-cjar-reset>同意をリセット</button>
       </div>
       <span>@nil2n/cjar</span>
@@ -481,7 +537,7 @@
       ];
 
       function refreshSample() {
-        const gate = document.querySelector('cjar-consent');
+        const gate = document.querySelector('cjar-consent, cjar-banner');
         const consent = gate?.getConsent() ?? null;
         const statusEl = document.getElementById('sample-consent');
         if (statusEl) {
@@ -541,7 +597,10 @@
       document.addEventListener('cjar:lang-change', (event) => {
         setLastEvent(`cjar:lang-change (${event.detail?.lang ?? ''})`);
       });
-      if (document.querySelector('cjar-consent') && eventEl?.textContent === '待機中') {
+      if (
+        document.querySelector('cjar-consent, cjar-banner') &&
+        eventEl?.textContent === '待機中'
+      ) {
         setLastEvent('cjar:ready');
       }
       refreshSample();

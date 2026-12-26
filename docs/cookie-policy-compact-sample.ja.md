@@ -1,7 +1,7 @@
 # Cookie ポリシー（コンパクト版・通知バナーのみ：実用サンプルテンプレート）
 
 > [!NOTE]
-> 広告 Cookie を含みカテゴリ別の詳細設定モーダルを用いるフル版（`<cjar-consent>`）向けのサンプルは [`docs/cookie-policy-sample.ja.md`](./cookie-policy-sample.ja.md) を参照してください。
+> 広告 Cookie を含みカテゴリ別の詳細設定モーダルを用いる通常版（`<cjar-consent>`）向けのサンプルは [`docs/cookie-policy-sample.ja.md`](./cookie-policy-sample.ja.md) を参照してください。
 
 > [!WARNING]
 > **法的確認に関する重要なご注意**

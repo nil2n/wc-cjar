@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <script>
+      document.documentElement.dataset.cjarEdition = 'full';
       try {
+        localStorage.setItem('cjar_demo_edition_v1', 'full');
         const saved = localStorage.getItem('color-scheme');
         if (saved === 'light' || saved === 'dark') {
           const meta = document.querySelector('meta[name="color-scheme"]');
@@ -259,20 +261,10 @@
         <a href="./reference.html">設定 / API リファレンス</a>
         <a href="./test-standard.html">標準モードテスト</a>
         <a href="./test-cookie.html">GCM v2 テスト</a>
-        <a href="./test-banner.html">コンパクト版テスト</a>
       </nav>
     </header>
 
     <main id="main-content" tabindex="-1">
-      <nav class="policy-variant-nav" aria-label="ポリシーサンプル種別切り替え">
-        <a href="./policy-sample.html" aria-current="page"
-          >フル版・広告含む（&lt;cjar-consent&gt;）</a
-        >
-        <a href="./policy-sample-compact.html"
-          >コンパクト版・通知バナーのみ（&lt;cjar-banner&gt;）</a
-        >
-      </nav>
-
       <div class="policy-notice" role="note">
         <strong>法的確認に関する重要なご注意（実用サンプルテンプレート）</strong>
         本ページは
