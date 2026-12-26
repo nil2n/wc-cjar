@@ -109,7 +109,7 @@
         <h3>文言の上書き（属性 / JSON）</h3>
         <p class="page-subtitle" style="margin-bottom: 10px">
           文言やカテゴリ説明は、HTML 属性（<code>data-*</code> / 要素属性）または
-          <code>&lt;script type="application/json"&gt;</code>（<code>copy</code> /
+          <code>&lt;script type="application/json"&gt;</code>（<code>messages</code> /
           <code>categories</code>）に統一して上書きできます（省略箇所は既定文言）。
         </p>
         <div class="table-wrapper doc-table" tabindex="0">
@@ -149,7 +149,7 @@
               </tr>
               <tr>
                 <th scope="row"><code>modalTitle</code> / <code>modalDescription</code></th>
-                <td>JSON <code>copy</code>（<code>&lt;cjar-consent&gt;</code> のみ）</td>
+                <td>JSON <code>messages</code>（<code>&lt;cjar-consent&gt;</code> のみ）</td>
                 <td>設定モーダルの見出し・説明文を上書きします。</td>
               </tr>
               <tr>
@@ -169,7 +169,7 @@
 &gt;
   &lt;script type="application/json"&gt;
     {
-      "copy": {
+      "messages": {
         "modalDescription": "当サイト独自の設定モーダル説明文です。"
       }
     }

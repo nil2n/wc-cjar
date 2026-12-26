@@ -4,7 +4,7 @@ import type {
   CjarConfig,
   CookiePattern,
   GcmConfig,
-  LocaleCopy,
+  LocaleMessages,
   PaletteMode,
   PolicyTarget,
   ResolvedCategoryDefinition,
@@ -15,7 +15,7 @@ import type {
   ThemeMode,
 } from './types';
 
-export const DEFAULT_COPY: Record<'ja' | 'en', LocaleCopy> = {
+export const DEFAULT_MESSAGES: Record<'ja' | 'en', LocaleMessages> = {
   ja: {
     bannerTitle: 'Cookie の利用について',
     bannerDescription:
@@ -51,6 +51,8 @@ export const DEFAULT_COPY: Record<'ja' | 'en', LocaleCopy> = {
     categoryToggleLabel: 'Enable {title}',
   },
 };
+
+export const DEFAULT_COPY = DEFAULT_MESSAGES;
 
 export const DEFAULT_CATEGORIES: Record<'ja' | 'en', CategoryDefinition[]> = {
   ja: [
@@ -309,7 +311,7 @@ function normalizePalette(palette?: string): PaletteMode {
 
 export function resolveConfig(input?: CjarConfig): ResolvedCjarConfig {
   const lang = resolveLocale(input?.lang);
-  const copyDefaults = DEFAULT_COPY[lang];
+  const messageDefaults = DEFAULT_MESSAGES[lang];
   const policyVersion =
     input?.policyVersion && input.policyVersion.trim().length > 0
       ? input.policyVersion.trim()
@@ -355,13 +357,15 @@ export function resolveConfig(input?: CjarConfig): ResolvedCjarConfig {
     observeMutations: input?.observeMutations ?? false,
     reserveSpace: Boolean(input?.reserveSpace),
     categories: resolveCategories(input?.categories, lang),
-    copy: {
-      ...copyDefaults,
+    messages: {
+      ...messageDefaults,
       ...input?.copy,
+      ...input?.messages,
       policyLinkLabel:
+        input?.messages?.policyLinkLabel ??
         input?.copy?.policyLinkLabel ??
         (input?.policyLabel?.trim() || undefined) ??
-        copyDefaults.policyLinkLabel,
+        messageDefaults.policyLinkLabel,
     },
   };
 }

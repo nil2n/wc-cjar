@@ -25,7 +25,7 @@ import {
   type CjarThemeChangeDetail,
   type GcmConsentMap,
   type LocaleCode,
-  type LocaleCopy,
+  type LocaleMessages,
   type PaletteMode,
   type ResolvedCjarConfig,
   type SkinMode,
@@ -35,7 +35,10 @@ import {
 
 export const CJAR_BANNER_TAG_NAME = 'cjar-banner' as const;
 
-const DEFAULT_BANNER_COPY: Record<LocaleCode, Pick<LocaleCopy, 'acceptAll' | 'rejectAll'>> = {
+const DEFAULT_BANNER_MESSAGES: Record<
+  LocaleCode,
+  Pick<LocaleMessages, 'acceptAll' | 'rejectAll'>
+> = {
   ja: {
     acceptAll: '同意する',
     rejectAll: '拒否する',
@@ -176,14 +179,18 @@ export class CjarBannerElement extends BaseElement {
       delete this.programmaticConfig.policyTarget;
     } else if (name === 'policy-label') {
       delete this.programmaticConfig.policyLabel;
-    } else if (name === 'banner-title' && this.programmaticConfig.copy) {
-      delete this.programmaticConfig.copy.bannerTitle;
-    } else if (name === 'banner-description' && this.programmaticConfig.copy) {
-      delete this.programmaticConfig.copy.bannerDescription;
-    } else if (name === 'accept-label' && this.programmaticConfig.copy) {
-      delete this.programmaticConfig.copy.acceptAll;
-    } else if (name === 'reject-label' && this.programmaticConfig.copy) {
-      delete this.programmaticConfig.copy.rejectAll;
+    } else if (name === 'banner-title') {
+      delete this.programmaticConfig.messages?.bannerTitle;
+      delete this.programmaticConfig.copy?.bannerTitle;
+    } else if (name === 'banner-description') {
+      delete this.programmaticConfig.messages?.bannerDescription;
+      delete this.programmaticConfig.copy?.bannerDescription;
+    } else if (name === 'accept-label') {
+      delete this.programmaticConfig.messages?.acceptAll;
+      delete this.programmaticConfig.copy?.acceptAll;
+    } else if (name === 'reject-label') {
+      delete this.programmaticConfig.messages?.rejectAll;
+      delete this.programmaticConfig.copy?.rejectAll;
     } else if (name === 'position') {
       delete this.programmaticConfig.position;
     } else if (name === 'reserve-space') {
@@ -407,11 +414,13 @@ export class CjarBannerElement extends BaseElement {
       ...attrConfig,
       ...this.programmaticConfig,
       gcm: this.programmaticConfig.gcm ?? attrConfig.gcm ?? inlineJson.gcm ?? false,
-      copy: {
-        ...DEFAULT_BANNER_COPY[mergedLang],
+      messages: {
+        ...DEFAULT_BANNER_MESSAGES[mergedLang],
         ...inlineJson.copy,
-        ...attrConfig.copy,
+        ...inlineJson.messages,
+        ...attrConfig.messages,
         ...this.programmaticConfig.copy,
+        ...this.programmaticConfig.messages,
       },
     });
   }
@@ -617,24 +626,24 @@ export class CjarBannerElement extends BaseElement {
     }
     this.spaceReserver.sync(config.reserveSpace, banner, shouldShow);
 
-    this.setText(root, '#cjar-banner-title', config.copy.bannerTitle);
-    this.setText(root, '#cjar-banner-desc', config.copy.bannerDescription);
-    this.setText(root, '[data-action="reject-all"]', config.copy.rejectAll);
-    this.setText(root, '[data-action="accept-all"]', config.copy.acceptAll);
+    this.setText(root, '#cjar-banner-title', config.messages.bannerTitle);
+    this.setText(root, '#cjar-banner-desc', config.messages.bannerDescription);
+    this.setText(root, '[data-action="reject-all"]', config.messages.rejectAll);
+    this.setText(root, '[data-action="accept-all"]', config.messages.acceptAll);
 
     const policyLink = root.querySelector<HTMLAnchorElement>('#cjar-policy-link');
     if (policyLink) {
       if (config.policyUrl) {
         policyLink.href = config.policyUrl;
         const labelEl = document.createElement('span');
-        labelEl.textContent = config.copy.policyLinkLabel;
+        labelEl.textContent = config.messages.policyLinkLabel;
         policyLink.replaceChildren(labelEl);
         if (config.policyTarget === '_blank') {
           policyLink.target = '_blank';
           policyLink.rel = 'noopener noreferrer';
           const srOnly = document.createElement('span');
           srOnly.className = 'visually-hidden';
-          srOnly.textContent = config.copy.policyNewTabNotice;
+          srOnly.textContent = config.messages.policyNewTabNotice;
           policyLink.append(srOnly, createExternalLinkIcon());
         } else {
           policyLink.removeAttribute('target');

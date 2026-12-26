@@ -359,7 +359,7 @@
               通知バナーのみ（同意 / 拒否 2 ボタン）の
               <code>dist/cjar-banner.iife.js</code>
               を読み込むだけで自動マウントされます。文言は属性（<code>data-*</code>）や JSON
-              <code>copy</code> で上書きできます。
+              <code>messages</code> で上書きできます。
             </p>
             <pre><code>&lt;script
   src="/dist/cjar-banner.iife.js"
@@ -382,7 +382,7 @@
 &gt;
   &lt;script type="application/json"&gt;
     {
-      "copy": {
+      "messages": {
         "bannerTitle": "Cookie の利用について",
         "acceptAll": "同意する",
         "rejectAll": "拒否する"

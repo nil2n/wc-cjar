@@ -96,7 +96,7 @@ export function readElementAttributeConfig(el: Element): CjarConfig {
   const acceptLabel = el.getAttribute('accept-label')?.trim();
   const rejectLabel = el.getAttribute('reject-label')?.trim();
   if (bannerTitle || bannerDescription || acceptLabel || rejectLabel) {
-    config.copy = {
+    config.messages = {
       ...(bannerTitle ? { bannerTitle } : {}),
       ...(bannerDescription ? { bannerDescription } : {}),
       ...(acceptLabel ? { acceptAll: acceptLabel } : {}),
@@ -217,7 +217,7 @@ export function readScriptBootstrapConfig(script: HTMLScriptElement | null): Boo
   const acceptLabel = dataset['acceptLabel']?.trim();
   const rejectLabel = dataset['rejectLabel']?.trim();
   if (bannerTitle || bannerDescription || acceptLabel || rejectLabel) {
-    config.copy = {
+    config.messages = {
       ...(bannerTitle ? { bannerTitle } : {}),
       ...(bannerDescription ? { bannerDescription } : {}),
       ...(acceptLabel ? { acceptAll: acceptLabel } : {}),

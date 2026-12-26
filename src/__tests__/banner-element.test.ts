@@ -171,7 +171,7 @@ describe('CjarBannerElement', () => {
     expect(fullEl.shadowRoot?.querySelector<HTMLElement>('[part~="banner"]')?.hidden).toBe(true);
   });
 
-  it('reflects theme, skin, palette, position, lang, and copy attributes without slots', () => {
+  it('reflects theme, skin, palette, position, lang, and messages attributes without slots', () => {
     const el = document.createElement(CJAR_BANNER_TAG_NAME) as CjarBannerElement;
     el.setAttribute('lang', 'en');
     el.setAttribute('theme', 'dark-only');

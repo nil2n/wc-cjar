@@ -44,7 +44,7 @@ describe('CjarElement', () => {
     const jsonConfig = document.createElement('script');
     jsonConfig.type = 'application/json';
     jsonConfig.textContent = JSON.stringify({
-      copy: { acceptAll: 'すべて許可する' },
+      messages: { acceptAll: 'すべて許可する' },
     });
     el.append(jsonConfig);
 
@@ -366,7 +366,7 @@ describe('CjarElement', () => {
     expect(policyLink?.textContent).toBe('Privacy policy');
   });
 
-  it('supports unified attribute and JSON copy overrides without slots', () => {
+  it('supports unified attribute and JSON messages overrides without slots', () => {
     const el = document.createElement(CJAR_TAG_NAME) as CjarElement;
     el.setAttribute('storage', 'localStorage');
     el.setAttribute('lang', 'ja');
@@ -380,7 +380,7 @@ describe('CjarElement', () => {
     const jsonConfig = document.createElement('script');
     jsonConfig.type = 'application/json';
     jsonConfig.textContent = JSON.stringify({
-      copy: {
+      messages: {
         modalDescription: 'JSON によるモーダル説明文',
       },
     });

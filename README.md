@@ -44,7 +44,7 @@ If you only need a compact Accept / Reject notification banner without the prefe
 ></script>
 ```
 
-Or declaratively (with attributes or JSON `copy` overrides for title, description, policy link label, and Accept/Reject button copy):
+Or declaratively (with attributes or JSON `messages` overrides for title, description, policy link label, and Accept/Reject button labels):
 
 ```html
 <script src="/dist/cjar-banner.iife.js"></script>
@@ -58,7 +58,7 @@ Or declaratively (with attributes or JSON `copy` overrides for title, descriptio
 >
   <script type="application/json">
     {
-      "copy": {
+      "messages": {
         "bannerTitle": "Cookie の利用について",
         "acceptAll": "同意する",
         "rejectAll": "拒否する"
@@ -91,13 +91,13 @@ Place `<cjar-consent>` at the top of `<body>` (for example, right after a skip l
 </cjar-consent>
 ```
 
-You can also override copy and categories via attributes (`banner-title`, `banner-description`, `accept-label`, `reject-label`, `policy-label`) or `<script type="application/json">` (`copy` / `categories`):
+You can also override `messages` and `categories` via attributes (`banner-title`, `banner-description`, `accept-label`, `reject-label`, `policy-label`) or `<script type="application/json">` (`messages` / `categories`):
 
 ```html
 <cjar-consent lang="ja" policy-url="/privacy" policy-label="Cookieポリシー">
   <script type="application/json">
     {
-      "copy": {
+      "messages": {
         "bannerDescription": "当サイト独自のバナー説明文です。",
         "modalDescription": "当サイト独自の設定モーダル説明文です。"
       }

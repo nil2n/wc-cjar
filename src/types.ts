@@ -118,7 +118,7 @@ export interface SubscribeOptions {
 
 export type CategoryChangeListener = (granted: boolean, detail: ConsentChangeDetail) => void;
 
-export interface LocaleCopy {
+export interface LocaleMessages {
   bannerTitle: string;
   bannerDescription: string;
   policyLinkLabel: string;
@@ -133,6 +133,9 @@ export interface LocaleCopy {
   alwaysActive: string;
   categoryToggleLabel: string;
 }
+
+/** @deprecated Use `LocaleMessages` instead. */
+export type LocaleCopy = LocaleMessages;
 
 export type StorageMode = 'cookie' | 'localStorage';
 
@@ -176,7 +179,9 @@ export interface CjarConfig {
   reserveSpace?: boolean;
   mountTarget?: string | Element;
   categories?: CategoryDefinition[];
-  copy?: Partial<LocaleCopy>;
+  messages?: Partial<LocaleMessages>;
+  /** @deprecated Use `messages` instead. */
+  copy?: Partial<LocaleMessages>;
 }
 
 export interface ResolvedCategoryDefinition {
@@ -209,7 +214,7 @@ export interface ResolvedCjarConfig {
   observeMutations: boolean;
   reserveSpace: boolean;
   categories: ResolvedCategoryDefinition[];
-  copy: LocaleCopy;
+  messages: LocaleMessages;
 }
 
 export type ConsentChangeListener = (detail: ConsentChangeDetail) => void;
