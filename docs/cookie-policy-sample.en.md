@@ -39,6 +39,9 @@ We classify Cookies used on this Site into the following four categories. Option
 | **Analytics**          | Optional (consent-based) | `_ga` (up to 2 years), `_ga_*` (up to 2 years), `_gid` (24 hours)  | Measures traffic and usage patterns in aggregate to help us improve the Site.                   |
 | **Marketing**          | Optional (consent-based) | `_gcl_au` (90 days), `_fbp` (90 days)                              | Used for ad measurement, attribution, and personalized advertising.                             |
 
+> [!NOTE]
+> On Safari (including macOS and iOS WebKit browsers), Intelligent Tracking Prevention (ITP) may cap JavaScript-set cookies and local storage to a maximum of 7 days of non-interaction (or 24 hours in certain link-decoration scenarios). As a result, the consent banner may reappear sooner than the retention periods listed above.
+
 ## 3. Third-Party Services & External Transmissions (Sample Table)
 
 Keep only the third-party tags, analytics providers, and embedded services actually active on your Site, and remove or add rows as needed:

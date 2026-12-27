@@ -75,14 +75,19 @@
             class="version-badge"
             data-changelog-open
             aria-haspopup="dialog"
-            aria-label="バージョン v0.0.1 の改定歴を表示"
+            aria-label="バージョン v0.1.0 の改定歴を表示"
             title="改定歴を表示"
           >
-            v0.0.1
+            v0.1.0
           </button>
-          <p class="page-subtitle">
-            <code>&lt;cjar-consent&gt;</code> / <code>&lt;cjar-banner&gt;</code> の
-            文言上書き・Methods・Events・属性・設定オプション一覧
+          <p class="page-subtitle" data-edition-only="full">
+            通常版（<code>&lt;cjar-consent&gt;</code> /
+            <code>dist/cjar.iife.js</code>）の文言上書き・Methods・Events・属性・設定オプション一覧
+          </p>
+          <p class="page-subtitle" data-edition-only="compact">
+            バナー版（<code>&lt;cjar-banner&gt;</code> /
+            <code>dist/cjar-banner.iife.js</code
+            >）の文言上書き・Methods・Events・属性・設定オプション一覧
           </p>
         </div>
         <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
@@ -147,20 +152,20 @@
                 </td>
                 <td>同意・拒否ボタンのラベルを上書きします。</td>
               </tr>
-              <tr>
+              <tr data-edition-only="full">
                 <th scope="row"><code>modalTitle</code> / <code>modalDescription</code></th>
-                <td>JSON <code>messages</code>（<code>&lt;cjar-consent&gt;</code> のみ）</td>
+                <td>JSON <code>messages</code></td>
                 <td>設定モーダルの見出し・説明文を上書きします。</td>
               </tr>
-              <tr>
+              <tr data-edition-only="full">
                 <th scope="row"><code>categories</code></th>
-                <td>JSON <code>categories</code>（<code>&lt;cjar-consent&gt;</code> のみ）</td>
+                <td>JSON <code>categories</code></td>
                 <td>各カテゴリのタイトル・説明文・対象 Cookie 等を定義します。</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <pre style="margin-top: 12px"><code>&lt;cjar-consent
+        <pre style="margin-top: 12px" data-edition-only="full"><code>&lt;cjar-consent
   lang="ja"
   policy-url="/cookie-policy"
   policy-target="_self"
@@ -175,10 +180,7 @@
     }
   &lt;/script&gt;
 &lt;/cjar-consent&gt;</code></pre>
-        <pre
-          style="margin-top: 10px"
-        ><code>&lt;!-- コンパクト版（&lt;cjar-banner&gt;）での文言・ボタン上書き例 --&gt;
-&lt;cjar-banner
+        <pre style="margin-top: 12px" data-edition-only="compact"><code>&lt;cjar-banner
   lang="ja"
   policy-url="/cookie-policy"
   policy-target="_self"
@@ -217,17 +219,20 @@
                   <code>(config?: CjarConfig) =&gt; CjarElement | null</code>
                 </td>
               </tr>
-              <tr>
+              <tr data-edition-only="full">
                 <th scope="row">
                   <code>openPreferences()</code> / <code>closePreferences()</code>
                 </th>
                 <td>詳細設定モーダル（<code>&lt;dialog&gt;</code>）を開閉します。</td>
                 <td class="type-cell"><code>() =&gt; void</code></td>
               </tr>
-              <tr>
+              <tr data-edition-only="compact">
                 <th scope="row"><code>openBanner()</code> / <code>closeBanner()</code></th>
                 <td>
-                  コンパクト版（<code>&lt;cjar-banner&gt;</code>）で保存済み同意を保持したまま通知バナーを再表示／閉じます。
+                  保存済み同意を保持したまま通知バナーを再表示／閉じます（<code
+                    >openPreferences()</code
+                  >
+                  / <code>closePreferences()</code> も同動作）。
                 </td>
                 <td class="type-cell"><code>() =&gt; void</code></td>
               </tr>
@@ -329,12 +334,12 @@ const unsubAnalytics = window.Cjar.onCategory('analytics', (granted) =&gt; {
                 <td><code>resetConsent()</code> 等で同意をリセットしたときに発火します。</td>
                 <td class="type-cell"><code>{ previous, categories, gcm }</code></td>
               </tr>
-              <tr>
+              <tr data-edition-only="full">
                 <th scope="row"><code>cjar:open</code></th>
                 <td>詳細設定モーダルを開いたときに発火します。</td>
                 <td class="type-cell"><code>null</code></td>
               </tr>
-              <tr>
+              <tr data-edition-only="full">
                 <th scope="row"><code>cjar:close</code></th>
                 <td>詳細設定モーダルを閉じたときに発火します。</td>
                 <td class="type-cell">
@@ -593,12 +598,17 @@ document.addEventListener('cjar:reset', () =&gt; {
         <details style="margin-top: 20px">
           <summary>CSS 変数（<code>--cjar-*</code>）一覧</summary>
           <div class="details-body">
-            <p class="page-subtitle" style="margin-bottom: 8px">
+            <p class="page-subtitle" style="margin-bottom: 8px" data-edition-only="full">
               <code>cjar-consent</code> セレクタに対して CSS カスタムプロパティを指定すると、Shadow
               DOM 内の配色・角丸・フォント・重なり順を上書きできます（<code>light-dark()</code>
               対応）。
             </p>
-            <pre><code>cjar-consent {
+            <p class="page-subtitle" style="margin-bottom: 8px" data-edition-only="compact">
+              <code>cjar-banner</code> セレクタに対して CSS カスタムプロパティを指定すると、Shadow
+              DOM 内の配色・角丸・フォント・重なり順を上書きできます（<code>light-dark()</code>
+              対応）。
+            </p>
+            <pre data-edition-only="full"><code>cjar-consent {
   --cjar-bg: light-dark(#ffffff, #141416);
   --cjar-surface: light-dark(#f5f5f7, #1e1e22);
   --cjar-fg: light-dark(#18181b, #f4f4f5);

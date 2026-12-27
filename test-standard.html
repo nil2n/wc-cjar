@@ -76,10 +76,10 @@
             class="version-badge"
             data-changelog-open
             aria-haspopup="dialog"
-            aria-label="バージョン v0.0.1 の改定歴を表示"
+            aria-label="バージョン v0.1.0 の改定歴を表示"
             title="改定歴を表示"
           >
-            v0.0.1
+            v0.1.0
           </button>
           <p class="page-subtitle">
             Google Consent Mode v2 を使わない構成（<code>data-gcm</code> 指定なし・<code
@@ -253,7 +253,14 @@
     </main>
 
     <footer class="page-footer">
-      <button type="button" data-cjar-open>Cookie設定を変更（Footer トリガー）</button>
+      <button
+        type="button"
+        data-cjar-open
+        data-full-label="Cookie設定を変更（Footer トリガー）"
+        data-compact-label="通知バナーを再表示（Footer トリガー）"
+      >
+        Cookie設定を変更（Footer トリガー）
+      </button>
       <span>標準モード（GCM v2 なし）</span>
     </footer>
 

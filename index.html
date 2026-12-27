@@ -176,10 +176,10 @@
             class="version-badge"
             data-changelog-open
             aria-haspopup="dialog"
-            aria-label="バージョン v0.0.1 の改定歴を表示"
+            aria-label="バージョン v0.1.0 の改定歴を表示"
             title="改定歴を表示"
           >
-            v0.0.1
+            v0.1.0
           </button>
           <p class="page-subtitle" data-edition-only="full">
             ゼロ依存の独立 Web
@@ -187,8 +187,8 @@
           </p>
           <p class="page-subtitle" data-edition-only="compact">
             ゼロ依存の独立 Web
-            Component（<code>&lt;cjar-banner&gt;</code>）による通知バナーのみのコンパクト版（同意 /
-            拒否 2 ボタン）
+            Component（<code>&lt;cjar-banner&gt;</code>）による通知バナーのみのバナー版（同意 / 拒否
+            2 ボタン）
           </p>
         </div>
         <div class="page-theme-switch" role="group" aria-label="ページテーマ切り替え">
@@ -356,7 +356,7 @@
           </article>
 
           <article class="guide-card" data-edition-only="compact">
-            <h3>1. &lt;head&gt; にコンパクト版 &lt;script&gt; タグを 1 つ追加</h3>
+            <h3>1. &lt;head&gt; にバナー版 &lt;script&gt; タグを 1 つ追加</h3>
             <p>
               通知バナーのみ（同意 / 拒否 2 ボタン）の
               <code>dist/cjar-banner.iife.js</code>
@@ -412,8 +412,7 @@
           <article class="guide-card" data-edition-only="compact">
             <h3>2. 同意後に実行するタグを type="text/plain" にする（一括許可）</h3>
             <p>
-              コンパクト版（<code>&lt;cjar-banner&gt;</code>）はカテゴリ別の細分化を行わず、「同意する
-              /
+              バナー版（<code>&lt;cjar-banner&gt;</code>）はカテゴリ別の細分化を行わず、「同意する /
               拒否する」の一括選択で必須以外のタグをまとめて制御します（アクセス解析や外部埋め込みには
               <code>analytics</code> 等のカテゴリを指定してください）。
             </p>
@@ -510,11 +509,16 @@
               ※
               本チェックリストは技術的な導入ガイドであり法的助言ではありません。最終的な文言・同意要否は対象地域や法務担当者へご確認ください。
             </p>
-            <p style="margin: 8px 0 0; font-size: 0.875rem">
+            <p style="margin: 8px 0 0; font-size: 0.875rem" data-edition-only="full">
               記載構成のたたき台として
-              <a href="./policy-sample.html">通常版・広告含むサンプル</a> /
-              <a href="./policy-sample-compact.html">コンパクト版・通知バナーのみサンプル</a
-              >（Markdown 版: <code>docs/cookie-policy-sample.*.md</code> /
+              <a href="./policy-sample.html">通常版・広告含むサンプル</a>（Markdown 版:
+              <code>docs/cookie-policy-sample.*.md</code
+              >）を用意しています。公開前に必ずサイトごとの法的確認を行ってください。
+            </p>
+            <p style="margin: 8px 0 0; font-size: 0.875rem" data-edition-only="compact">
+              記載構成のたたき台として
+              <a href="./policy-sample-compact.html">バナー版・通知バナーのみサンプル</a>（Markdown
+              版:
               <code>docs/cookie-policy-compact-sample.*.md</code
               >）を用意しています。公開前に必ずサイトごとの法的確認を行ってください。
             </p>

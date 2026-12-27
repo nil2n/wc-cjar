@@ -15,7 +15,7 @@
         }
       } catch {}
     </script>
-    <title>cjar — Cookie ポリシー記載サンプル（コンパクト版・通知バナーのみ）</title>
+    <title>cjar — Cookie ポリシー記載サンプル（バナー版・通知バナーのみ）</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script
       src="./dist/cjar-banner.iife.js"
@@ -240,13 +240,13 @@
             class="version-badge"
             data-changelog-open
             aria-haspopup="dialog"
-            aria-label="バージョン v0.0.1 の改定歴を表示"
+            aria-label="バージョン v0.1.0 の改定歴を表示"
             title="改定歴を表示"
           >
-            v0.0.1
+            v0.1.0
           </button>
           <p class="page-subtitle">
-            コンパクト版（<code>&lt;cjar-banner&gt;</code>・広告 Cookie
+            バナー版（<code>&lt;cjar-banner&gt;</code>・広告 Cookie
             なし）向け記載サンプル（要・サイト別法務確認）
           </p>
         </div>
@@ -266,7 +266,7 @@
 
     <main id="main-content" tabindex="-1">
       <div class="policy-notice" role="note">
-        <strong>法的確認に関する重要なご注意（コンパクト版用サンプルテンプレート）</strong>
+        <strong>法的確認に関する重要なご注意（バナー版用サンプルテンプレート）</strong>
         本ページは広告 Cookie
         を使わず通知バナー（<code>&lt;cjar-banner&gt;</code>）のみで同意・拒否を取得するサイト向けの技術サンプルであり、<strong>法的助言ではありません。</strong>実際に公開する際は、<code
           >{{...}}</code
@@ -372,6 +372,12 @@
             </tbody>
           </table>
         </div>
+        <p style="margin-top: 8px; font-size: 0.875rem; color: var(--muted)">
+          ※ Safari（macOS / iOS を含む WebKit
+          系ブラウザ）では、ブラウザ独自のトラッキング防止機能（ITP）の仕様により、JavaScript
+          経由で保存された Cookie やローカルストレージの有効期限が最大 7 日間（リンク装飾経由時は 24
+          時間）に制限される場合があります。そのため、上記記載の保存期間にかかわらず、一定期間後に通知バナーが再表示されることがあります。
+        </p>
       </section>
 
       <section class="policy-section" aria-labelledby="policy-s3">

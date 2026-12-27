@@ -1,6 +1,6 @@
 {
   "name": "@nil2n/cjar",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Zero-dependency standalone Web Component for frontend-only cookie consent management.",
   "homepage": "https://nil2n.github.io/wc-cjar/",
   "license": "MIT",

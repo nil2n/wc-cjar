@@ -1,4 +1,4 @@
-export const APP_VERSION = '0.0.1';
+export const APP_VERSION = '0.1.0';
 
 export const CATEGORY_ORDER = ['added', 'changed', 'fixed'];
 
@@ -9,6 +9,35 @@ export const CATEGORY_LABELS = {
 };
 
 export const CHANGELOG = [
+  {
+    version: '0.1.0',
+    date: '2026-12-27',
+    title: 'バナー版追加・文言設定統一・余白確保オプション',
+    summary:
+      '通知バナーのみのバナー版（<cjar-banner>）を追加し、文言カスタマイズを属性と JSON（messages）へ統一しました。',
+    changes: [
+      {
+        category: 'added',
+        text: '通知バナーのみ（「同意する / 拒否する」2 ボタン）で導入できるバナー版（<cjar-banner>）を追加し、フッターからの再表示にも対応しました。',
+      },
+      {
+        category: 'added',
+        text: 'バナー表示中に画面下部のコンテンツが隠れないよう、自動で余白を確保する reserve-space オプションを追加しました。',
+      },
+      {
+        category: 'added',
+        text: '通常版・バナー版それぞれの Cookie ポリシー記載サンプル（日英テンプレート・Safari の制限補足含む）を追加しました。',
+      },
+      {
+        category: 'changed',
+        text: '文言のカスタマイズ方法を属性と JSON（messages）に統一し、どの導入方式でも同じ設定で上書きできるようにしました。',
+      },
+      {
+        category: 'changed',
+        text: 'デモサイト上部に「通常版 / バナー版」の切り替えを設け、機能やリファレンスをエディションごとに確認しやすくしました。',
+      },
+    ],
+  },
   {
     version: '0.0.1',
     date: '2026-11-29',

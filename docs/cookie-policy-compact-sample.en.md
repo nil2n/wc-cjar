@@ -36,6 +36,9 @@ You can choose **Accept** or **Reject** all non-essential Cookies in a single st
 | **Strictly necessary**      | No (always active)        | `cjar_consent` (180 days), session identifiers (until session end)                       | Essential for core navigation, security, and persisting your consent state. Cannot be disabled. |
 | **Preferences & Analytics** | Yes (Accept / Reject all) | Interface preferences, `_ga` (up to 2 years), `_ga_*` (up to 2 years), `_gid` (24 hours) | Remembers display preferences and measures aggregate traffic to help us improve the Site.       |
 
+> [!NOTE]
+> On Safari (including macOS and iOS WebKit browsers), Intelligent Tracking Prevention (ITP) may cap JavaScript-set cookies and local storage to a maximum of 7 days of non-interaction (or 24 hours in certain link-decoration scenarios). As a result, the notification banner may reappear sooner than the retention periods listed above.
+
 ## 3. Third-Party Services & External Transmissions (Sample Table)
 
 Keep only the third-party analytics and embedded services actually active on your Site, and remove or add rows as needed:

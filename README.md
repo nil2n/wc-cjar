@@ -11,7 +11,18 @@ Zero-dependency standalone Web Component (`<cjar-consent>`) for frontend-only Co
 - **Deferred script & iframe gating**: Activates `<script type="text/plain" data-cookie-category="...">` and `<iframe data-cookie-category="..." data-cookie-src="...">` (including dynamically added nodes via `MutationObserver`).
 - **Reopen from anywhere**: Add `data-cjar-open` to any footer button or link, or call `window.Cjar.openPreferences()`.
 
-## Quick Start (1-Line `<script>` Tag)
+## Editions: Standard (`<cjar-consent>`) vs Banner (`<cjar-banner>`)
+
+| Edition              | Custom Element   | Bundle / Import                                   | UI & Consent Model                                                      |
+| :------------------- | :--------------- | :------------------------------------------------ | :---------------------------------------------------------------------- |
+| **Standard Edition** | `<cjar-consent>` | `dist/cjar.iife.js` / `@nil2n/cjar`               | Banner + `<dialog>` preferences modal with 4-category switches          |
+| **Banner Edition**   | `<cjar-banner>`  | `dist/cjar-banner.iife.js` / `@nil2n/cjar/banner` | Notification banner only (`Accept` / `Reject` all-or-nothing, no modal) |
+
+---
+
+## Standard Edition (`<cjar-consent>`)
+
+### Quick Start (1-Line `<script>` Tag)
 
 Place in `<head>` before Google Tag Manager / `gtag.js` so `consent default` runs synchronously:
 
@@ -29,12 +40,49 @@ Place in `<head>` before Google Tag Manager / `gtag.js` so `consent default` run
 
 _(Privacy policy links default to `target="_blank"` with `rel="noopener noreferrer"`, an external-link icon, and screen-reader notice; set `data-policy-target="_self"` or `policy-target="_self"` to open in the same tab.)_
 
-## Compact Banner (`<cjar-banner>`)
+### Declarative `<cjar-consent>` + JSON Config
 
-If you only need a compact Accept / Reject notification banner without the 4-category preferences modal, use `<cjar-banner>` (`dist/cjar-banner.iife.js` / `@nil2n/cjar/banner`). Instead of per-category toggles, `<cjar-banner>` uses a single **all-or-nothing** consent decision (Strictly Necessary always active; all optional tags gated together on Accept / Reject):
+Place `<cjar-consent>` at the top of `<body>` (for example, right after a skip link) so keyboard users can reach the consent banner immediately without tabbing past the footer. Auto-mounting (`data-auto-mount` or `Cjar.init()`) also inserts right after any leading skip link(s) (`a[href^="#"]`) or prepends to `<body>`. The banner uses the browser Top Layer (`popover="manual"`) so host-page `z-index` or `isolation` stacking contexts cannot cover it.
 
 ```html
-<!-- 1. Mount the compact banner -->
+<script src="/dist/cjar.iife.js"></script>
+
+<cjar-consent lang="ja" gcm="true" policy-version="1.0" policy-url="/privacy">
+  <script type="application/json">
+    {
+      "gcm": {
+        "enabled": true,
+        "waitForUpdate": 500,
+        "adsDataRedaction": true
+      }
+    }
+  </script>
+</cjar-consent>
+```
+
+You can also override `messages` and `categories` via attributes (`banner-title`, `banner-description`, `accept-label`, `reject-label`, `policy-label`) or `<script type="application/json">` (`messages` / `categories`):
+
+```html
+<cjar-consent lang="ja" policy-url="/privacy" policy-label="Cookieポリシー">
+  <script type="application/json">
+    {
+      "messages": {
+        "bannerDescription": "当サイト独自のバナー説明文です。",
+        "modalDescription": "当サイト独自の設定モーダル説明文です。"
+      }
+    }
+  </script>
+</cjar-consent>
+```
+
+---
+
+## Banner Edition (`<cjar-banner>`)
+
+If you only need a notification banner without the 4-category preferences modal, use `<cjar-banner>` (`dist/cjar-banner.iife.js` / `@nil2n/cjar/banner`). Instead of per-category toggles, `<cjar-banner>` uses a single **all-or-nothing** consent decision (Strictly Necessary always active; all optional tags gated together on Accept / Reject):
+
+```html
+<!-- 1. Mount the banner edition -->
 <script
   src="/dist/cjar-banner.iife.js"
   data-auto-mount
@@ -84,41 +132,6 @@ Or declaratively (with attributes or JSON `messages` overrides for title, descri
 - **All-or-nothing consent**: Clicking Accept grants all optional categories together; clicking Reject denies all optional categories.
 - **Footer restoration**: Adding `data-cjar-open` to any footer button or link (or calling `window.Cjar.openBanner()`) re-displays the banner without clearing saved consent; pressing `Escape` dismisses a reopened banner without changing consent. `data-cjar-reset` clears consent and re-opens the banner.
 - **Storage compatibility**: `<cjar-banner>` uses the exact same `cjar_consent` record format, Google Consent Mode v2 signals, and deferred script/iframe gating as `<cjar-consent>`.
-
-## Declarative `<cjar-consent>` + JSON Config
-
-Place `<cjar-consent>` at the top of `<body>` (for example, right after a skip link) so keyboard users can reach the consent banner immediately without tabbing past the footer. Auto-mounting (`data-auto-mount` or `Cjar.init()`) also inserts right after any leading skip link(s) (`a[href^="#"]`) or prepends to `<body>`. The banner uses the browser Top Layer (`popover="manual"`) so host-page `z-index` or `isolation` stacking contexts cannot cover it.
-
-```html
-<script src="/dist/cjar.iife.js"></script>
-
-<cjar-consent lang="ja" gcm="true" policy-version="1.0" policy-url="/privacy">
-  <script type="application/json">
-    {
-      "gcm": {
-        "enabled": true,
-        "waitForUpdate": 500,
-        "adsDataRedaction": true
-      }
-    }
-  </script>
-</cjar-consent>
-```
-
-You can also override `messages` and `categories` via attributes (`banner-title`, `banner-description`, `accept-label`, `reject-label`, `policy-label`) or `<script type="application/json">` (`messages` / `categories`):
-
-```html
-<cjar-consent lang="ja" policy-url="/privacy" policy-label="Cookieポリシー">
-  <script type="application/json">
-    {
-      "messages": {
-        "bannerDescription": "当サイト独自のバナー説明文です。",
-        "modalDescription": "当サイト独自の設定モーダル説明文です。"
-      }
-    }
-  </script>
-</cjar-consent>
-```
 
 ## `data-*` Attributes Reference
 

@@ -313,7 +313,7 @@ function initEditionSwitch() {
 
   const items = [
     ['full', '通常版'],
-    ['compact', 'コンパクト版'],
+    ['compact', 'バナー版'],
   ];
 
   for (const [edition, label] of items) {
