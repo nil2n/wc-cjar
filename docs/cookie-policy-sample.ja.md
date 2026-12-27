@@ -85,3 +85,14 @@ Cookie とは、お客様が本サイトを閲覧した際にブラウザに保�
 - お問い合わせ先: `{{お問い合わせURL または メールアドレス}}`
 - プライバシーポリシー本体: `{{プライバシーポリシーURL}}`
 - 改定履歴: `{{2026年12月25日}}` — 版数 `{{1.0}}` 制定
+
+## 参考：各国・地域の公的資料（作成・法務確認時の参照用／公開時は削除可）
+
+本テンプレートをもとに各サイトのポリシーを作成・法務確認する際の参照用として、各国・地域の公的機関が公開している一次資料を掲載しています。
+
+- **日本（総務省 / MIC）**: [電気通信事業法「外部送信規律」公式ページ](https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/gaibusoushin_kiritsu.html) — 外部送信規律の対象・通知／公表／同意取得／オプトアウトの要件、ガイドライン・FAQ。
+- **日本（個人情報保護委員会 / PPC）**: [個人情報の保護に関する法律についてのガイドライン（通則編）](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/) — Cookie 等の「個人関連情報」の取扱い、第三者提供時の本人同意確認・記録義務（法第31条）。
+- **EU / EEA（EUR-Lex）**: [ePrivacy 指令（Directive 2002/58/EC 統合版）](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02002L0058-20091219) / [GDPR（Regulation (EU) 2016/679）](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679) — EU における端末保存・アクセス規制（ePrivacy 第5条3項）および有効な同意の法的根拠（GDPR）。
+- **EU / EEA（EDPB：欧州データ保護会議）**: [Guidelines 05/2020 on consent under Regulation 2016/679 (PDF)](https://edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_202005_consent_en.pdf) / [Guidelines 2/2023 on Technical Scope of Art. 5(3) of ePrivacy Directive (PDF)](https://www.edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf) — 自由な同意要件（Cookie ウォール不可・スクロールみなし同意不可）や、`localStorage`・ピクセル等の技術的適用範囲。
+- **英国（ICO：情報コミッショナー事務局）**: [Guidance on the use of cookies and similar technologies (PECR)](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-cookies-and-similar-technologies/) — PECR 第6条・UK GDPR 基準での事前同意、必須 Cookie の例外、同意・拒否の対等な UI 設計。
+- **米国・カリフォルニア州（CPPA：California Privacy Protection Agency）**: [カリフォルニア州プライバシー保護庁（CPPA）公式サイト](https://cppa.ca.gov/) — カリフォルニア州消費者プライバシー法（CCPA / CPRA）の所管当局による公式情報・規則。

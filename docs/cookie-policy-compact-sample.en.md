@@ -73,3 +73,14 @@ Where third-party providers listed above are located outside your jurisdiction (
 - Contact: `{{Contact URL or Email}}`
 - Privacy Policy: `{{Privacy Policy URL}}`
 - Revision History: `{{December 25, 2026}}` — Version `{{1.0}}` published
+
+## Official Regulatory References (For Drafting & Legal Review — Remove Before Publishing)
+
+Primary government and regulatory authority sources on cookies, external transmission rules, and valid consent (not legal advice; verify current rules with counsel):
+
+- **Japan (Ministry of Internal Affairs and Communications / MIC)**: [Telecommunications Business Act — External Transmission Rules (Japanese)](https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/gaibusoushin_kiritsu.html) — Overview of Japan's Telecommunications Business Act External Transmission Rules, guidelines, and FAQs.
+- **Japan (Personal Information Protection Commission / PPC)**: [APPI General Guidelines (Japanese)](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/) — Guidelines on the Act on the Protection of Personal Information (APPI), including "personally referable information" (such as cookies) and third-party provision obligations.
+- **EU / EEA (EUR-Lex)**: [ePrivacy Directive 2002/58/EC (Consolidated)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02002L0058-20091219) / [GDPR — Regulation (EU) 2016/679](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679) — Consolidated ePrivacy Directive (Art. 5(3) terminal storage/access rules) and GDPR (legal standard for valid consent).
+- **EU / EEA (European Data Protection Board / EDPB)**: [Guidelines 05/2020 on consent under Regulation 2016/679 (PDF)](https://edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_202005_consent_en.pdf) / [Guidelines 2/2023 on Technical Scope of Art. 5(3) of ePrivacy Directive (PDF)](https://www.edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf) — Criteria for valid consent (no cookie walls, scrolling is not consent) and technical scope of Art. 5(3) covering cookies, `localStorage`, pixels, and similar technologies.
+- **United Kingdom (Information Commissioner's Office / ICO)**: [Guidance on the use of cookies and similar technologies (PECR)](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-cookies-and-similar-technologies/) — UK PECR / UK GDPR guidance on prior consent, strictly necessary exemptions, and equal prominence for Accept/Reject controls.
+- **United States — California (California Privacy Protection Agency / CPPA)**: [California Privacy Protection Agency Official Portal](https://cppa.ca.gov/) — Official California Privacy Protection Agency portal for CCPA / CPRA regulations and consumer/business resources.
