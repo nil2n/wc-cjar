@@ -424,14 +424,44 @@ function initPageTheme() {
   applyStoredCjarPrefs();
   render();
 
+  const updateModeNavFade = initModeNavOverflow();
+
   const activeTab = document.querySelector('.mode-nav a[aria-current="page"]');
   if (activeTab instanceof HTMLElement) {
     requestAnimationFrame(() => {
       activeTab.scrollIntoView({ block: 'nearest', inline: 'center' });
+      updateModeNavFade();
     });
   }
 
   initChangelogDialog();
+}
+
+function initModeNavOverflow() {
+  const navs = Array.from(document.querySelectorAll('.mode-nav'));
+  if (navs.length === 0) {
+    return () => {};
+  }
+
+  const updateAll = () => {
+    for (const nav of navs) {
+      const hasLeft = nav.scrollLeft > 2;
+      const hasRight = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 2;
+      nav.toggleAttribute('data-fade-left', hasLeft);
+      nav.toggleAttribute('data-fade-right', hasRight);
+    }
+  };
+
+  for (const nav of navs) {
+    nav.addEventListener('scroll', updateAll, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(updateAll).observe(nav);
+    }
+  }
+  window.addEventListener('resize', updateAll, { passive: true });
+  updateAll();
+
+  return updateAll;
 }
 
 function createChangelogDialog() {

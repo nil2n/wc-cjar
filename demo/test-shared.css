@@ -100,9 +100,10 @@
 }
 
 body {
+  --page-inline-pad: 20px;
   max-width: 920px;
   margin: 0 auto;
-  padding: 24px 20px 180px;
+  padding: 24px var(--page-inline-pad) 180px;
   background: var(--bg);
   color: var(--fg);
 }
@@ -110,6 +111,10 @@ body {
 .page-header {
   padding-bottom: 0;
   border-bottom: 1px solid var(--border);
+}
+
+.page-header:has(.mode-nav) {
+  border-bottom: 0;
 }
 
 .page-header-top {
@@ -235,6 +240,7 @@ main[tabindex='-1']:focus {
 }
 
 .mode-nav {
+  --mode-nav-fade: 28px;
   display: flex;
   flex-wrap: nowrap;
   gap: 20px;
@@ -243,10 +249,61 @@ main[tabindex='-1']:focus {
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  box-shadow: inset 0 -1px 0 var(--border);
 }
 
 .mode-nav::-webkit-scrollbar {
   display: none;
+}
+
+.mode-nav[data-fade-right] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - var(--mode-nav-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - var(--mode-nav-fade)),
+    transparent 100%
+  );
+}
+
+.mode-nav[data-fade-left] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--mode-nav-fade),
+    #000 100%
+  );
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--mode-nav-fade), #000 100%);
+}
+
+.mode-nav[data-fade-left][data-fade-right] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--mode-nav-fade),
+    #000 calc(100% - var(--mode-nav-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--mode-nav-fade),
+    #000 calc(100% - var(--mode-nav-fade)),
+    transparent 100%
+  );
+}
+
+@media (max-width: 920px) {
+  .mode-nav {
+    margin-inline: calc(var(--page-inline-pad) * -1);
+    padding-inline: var(--page-inline-pad);
+    scroll-padding-inline: var(--page-inline-pad);
+  }
 }
 
 .page-header-controls {
@@ -326,7 +383,6 @@ main[tabindex='-1']:focus {
   flex-shrink: 0;
   white-space: nowrap;
   padding: 8px 2px 10px;
-  margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
@@ -338,6 +394,10 @@ main[tabindex='-1']:focus {
   transition:
     color 120ms ease,
     border-color 120ms ease;
+}
+
+.mode-nav a:focus-visible {
+  outline-offset: -2px;
 }
 
 .mode-nav a:hover {
