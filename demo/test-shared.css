@@ -310,7 +310,6 @@ main[tabindex='-1']:focus {
 .segmented-switch button.primary:hover {
   background: var(--fg);
   color: var(--bg);
-  font-weight: 600;
   filter: none;
 }
 
@@ -823,9 +822,8 @@ summary {
 pre {
   overflow-x: auto;
   padding: 10px 14px;
-  border: 0;
-  border-left: 2px solid var(--border);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
   background: var(--surface);
   font-size: 0.8125rem;
   margin: 0;
@@ -971,7 +969,6 @@ html:has(dialog.changelog-dialog[open]) {
   width: min(360px, calc(100vw - 24px));
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   border-radius: 2px;
   background: var(--bg);
   color: var(--fg);
@@ -989,11 +986,11 @@ html:has(dialog.changelog-dialog[open]) {
 }
 
 .event-toast[data-variant='ok'] {
-  border-left-color: var(--ok);
+  border-color: var(--ok);
 }
 
 .event-toast[data-variant='warn'] {
-  border-left-color: var(--warn);
+  border-color: var(--warn);
 }
 
 .event-toast:is(:popover-open, .\:popover-open) {
